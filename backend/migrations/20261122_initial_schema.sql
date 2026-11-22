@@ -369,17 +369,17 @@ as $$
     and (
       6371 * acos(
         least(1, greatest(-1,
-          cos(radians(lat))   * cos(radians(g.latitude))  *
-          cos(radians(lng))   * cos(radians(g.longitude)) +
-          sin(radians(lat))   * sin(radians(g.latitude))
+          cos(radians(g.longitude) - radians(lng)) *
+          cos(radians(lat)) * cos(radians(g.latitude)) +
+          sin(radians(lat)) * sin(radians(g.latitude))
         ))
       )
     ) <= radius
   order by
     6371 * acos(
       least(1, greatest(-1,
-        cos(radians(lat)) * cos(radians(g.latitude))  *
-        cos(radians(lng)) * cos(radians(g.longitude)) +
+        cos(radians(g.longitude) - radians(lng)) *
+        cos(radians(lat)) * cos(radians(g.latitude)) +
         sin(radians(lat)) * sin(radians(g.latitude))
       ))
     ) asc;
