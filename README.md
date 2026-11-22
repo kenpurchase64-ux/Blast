@@ -63,6 +63,19 @@ Apply the SQL migrations in the **Supabase SQL Editor** (Dashboard → SQL Edito
 2. `backend/migrations/20261122_seed_demo_data.sql` — demo manufacturer + 6 gear items + an active campaign + fleet items + delivery partners + leads (so the marketplace renders immediately)
 3. `backend/migrations/fix_gear_table.sql` and `backend/migrations/20261102_create_campaign_rpc.sql` — legacy migrations; already superseded by (1), only needed on a pre-existing database
 
+**Alternative — apply from the terminal** (no copy-paste), using the project's
+Postgres connection string (Dashboard → Project Settings → Database →
+Connection string → **Session pooler** URI, replace `[YOUR-PASSWORD]`):
+
+```bash
+node backend/scripts/apply-schema.js "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres" --seed
+```
+
+- Omit `--seed` to apply the schema only (recommended if your project already
+  holds data — the schema is additive and never touches existing rows)
+- The script refuses the paused/wrong project (`lopgolvewlpykwpeutxu`) and
+  prints the resulting table list + gear row count as verification
+
 
 ## 2. Frontend setup
 
