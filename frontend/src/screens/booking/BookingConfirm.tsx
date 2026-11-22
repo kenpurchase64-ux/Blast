@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useBooking } from '../../hooks/useBooking';
+import { useAuth } from '../../context/AuthContext';
 
 const BookingConfirm = ({ route, navigation }: any) => {
   const { 
@@ -15,13 +16,15 @@ const BookingConfirm = ({ route, navigation }: any) => {
   } = route.params;
 
   const { createBooking, loading } = useBooking();
+  const { user } = useAuth();
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handlePayment = async () => {
-    // Note: user_id should be retrieved from your Auth context
+    // Signed-in users book under their own account; guests book with a null
+    // user_id (the backend stores it as null until auth is added).
     const bookingData = {
       gear_id: gearId,
-      user_id: 'dummy_user_id', // Replace with actual user ID from Auth context
+      user_id: user?.id ?? null,
       start_date: startDate,
       end_date: endDate,
       logistics_type: logisticsType,

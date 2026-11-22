@@ -11,6 +11,8 @@ import TrackingScreen from '../screens/logistics/TrackingScreen';
 import ManufacturerPortal from '../screens/manufacturer/ManufacturerPortal';
 import CampaignListScreen from '../screens/manufacturer/campaigns/CampaignListScreen';
 import CampaignDetailScreen from '../screens/manufacturer/campaigns/CampaignDetailScreen';
+import LoginScreen from '../screens/auth/LoginScreen';
+import RegisterScreen from '../screens/auth/RegisterScreen';
 
 const Stack = createStackNavigator();
 
@@ -78,6 +80,16 @@ const AppNavigator = () => {
           name="CampaignDetail" 
           component={CampaignDetailScreen} 
           options={{ title: 'Campaign Details' }}
+        />
+        <Stack.Screen 
+          name="Login" 
+          component={LoginScreen} 
+          options={{ title: 'Sign In' }}
+        />
+        <Stack.Screen 
+          name="Register" 
+          component={RegisterScreen} 
+          options={{ title: 'Create Account' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { confirmPayment } from '@stripe/stripe-react-native';
-import { API_BASE_URL } from '../config/api';
+import { API_BASE_URL, getAuthHeaders } from '../config/api';
 
 export const useBooking = () => {
   const [isBooking, setIsBooking] = useState(false);
@@ -17,7 +17,7 @@ export const useBooking = () => {
       // 1. Create booking on the backend (also creates the Stripe PaymentIntent)
       const response = await fetch(`${API_BASE_URL}/booking`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify(bookingData),
       });
 

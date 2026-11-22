@@ -1,11 +1,25 @@
 import axios from 'axios';
-import { API_BASE_URL } from '../config/api';
+import { API_BASE_URL, getAuthHeaders } from '../config/api';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
+});
+
+// Attach the Supabase JWT (when signed in) to every manufacturer-portal call.
+apiClient.interceptors.request.use((config) => {
+  const auth = getAuthHeaders();
+  if (auth.Authorization) {
+    const headers: any = config.headers;
+    if (typeof headers?.set === 'function') {
+      headers.set('Authorization', auth.Authorization);
+    } else {
+      headers.Authorization = auth.Authorization;
+    }
+  }
+  return config;
 });
 
 export const manufacturerService = {

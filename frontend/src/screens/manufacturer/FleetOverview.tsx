@@ -5,15 +5,18 @@ import { InventoryList } from '../../components/manufacturer/InventoryList';
 import { QuickActions } from '../../components/manufacturer/QuickActions';
 import { LayoutDashboard, Package, Truck, AlertTriangle } from 'lucide-react-native';
 import { manufacturerService } from '../../services/manufacturer';
+import { useAuth } from '../../context/AuthContext';
 
 const FleetOverview = () => {
+  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [overview, setOverview] = useState<any>(null);
   const [inventory, setInventory] = useState([]);
   const [error, setError] = useState('');
 
-  // Dummy manufacturer ID for now
-  const manufacturerId = 'mock_id_123';
+  // Prefer the signed-in manufacturer's own id; fall back to the demo id.
+  const manufacturerId =
+    user?.role === 'manufacturer' && user?.id ? user.id : 'mock_id_123';
 
   useEffect(() => {
     const fetchData = async () => {

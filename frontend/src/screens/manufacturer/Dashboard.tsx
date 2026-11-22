@@ -2,10 +2,13 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, StatusBar, ActivityIndicator } from 'react-native';
 import { useFleetData } from '../../hooks/useFleetData';
 import { useCampaignsData } from '../../hooks/useCampaignsData';
+import { useAuth } from '../../context/AuthContext';
 
 const ManufacturerDashboard = () => {
-  // Using a dummy manufacturerId for now. In production, this will come from Auth context.
-  const manufacturerId = 'dummy-manufacturer-id';
+  const { user } = useAuth();
+  // Prefer the signed-in manufacturer's own id; fall back to the demo id.
+  const manufacturerId =
+    user?.role === 'manufacturer' && user?.id ? user.id : 'dummy-manufacturer-id';
   
   const { overview, loading: fleetLoading, error: fleetError } = useFleetData(manufacturerId);
   const { campaigns, loading: campaignLoading, error: campaignError } = useCampaignsData(manufacturerId);

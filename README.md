@@ -135,21 +135,24 @@ node scripts/check-secrets.js   # exit 1 if any secret is hardcoded in source
 
 ## Current status / known limitations
 
-- **Supabase connectivity**: the project URL in `backend/.env`
-  (`https://lopgolvewlpykwpeutxu.supabase.co`) currently fails DNS resolution
-  (`ENOTFOUND`) even though `supabase.co` itself is reachable. The project was
-  likely **deleted or the reference changed** — log into the Supabase dashboard,
-  confirm/create the project, and update `SUPABASE_URL`, `SUPABASE_ANON_KEY`
-  and `SUPABASE_SERVICE_ROLE_KEY` in `backend/.env` (and `frontend/.env`).
-  Once the URL is valid, `GET /health` should report `"database": "up"`.
+- **Supabase project**: two projects were accidentally created; the wrong one
+  (`lopgolvewlpykwpeutxu`) is **paused and nothing needs to be recovered from
+  it** — the kept project is canonical. Point the app at the kept project with
+  `node scripts/set-supabase-env.js --url <url> --anon <key> --service <key>`
+  (the script refuses the paused ref), run
+  `backend/migrations/20261122_initial_schema.sql` in that project's SQL
+  Editor (safe with existing data), then `GET /health` should report
+  `"database": "up"`. The paused project can be deleted once the switch is
+  verified.
 - The full database schema now lives in
   `backend/migrations/20261122_initial_schema.sql` (+ demo data in
   `20261122_seed_demo_data.sql`) — run both in the Supabase SQL Editor.
+- Auth is wired end-to-end: register/login screens (with role selection and
+  AsyncStorage session persistence), JWT attached to every API call
+  (fetch + axios), role-protected backend routes enforced, and bookings use
+  the signed-in user's id (guests book with a null `user_id`).
 - Booking payments use Stripe test flow (`confirmPayment` with the client
   secret returned by `POST /booking`); Connect-based split payouts are stubbed.
-- `user_id` for bookings currently comes from the client; the backend stores
-  `null` for non-uuid placeholders. Wire it to the authenticated user
-  (`req.user.id`) once an auth context is added to the app.
 - The gear location search uses the `filter_gear_by_location` RPC — included
   in the initial schema migration.
 

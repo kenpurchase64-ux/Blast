@@ -14,7 +14,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { Colors } from '../../theme/colors';
 import { Truck, Info, RefreshCw, MapPin, ChevronRight } from 'lucide-react-native';
 import axios from 'axios';
-import { API_BASE_URL } from '../../config/api';
+import { API_BASE_URL, getAuthHeaders } from '../../config/api';
 
 const { width } = Dimensions.get('window');
 
@@ -32,7 +32,9 @@ const TrackingScreen = ({ route }: any) => {
     if (!deliveryId) return;
     try {
       setLoading(true);
-      const response = await axios.get(`${API_BASE_URL}/logistics/requests/${deliveryId}`);
+      const response = await axios.get(`${API_BASE_URL}/logistics/requests/${deliveryId}`, {
+        headers: getAuthHeaders(),
+      });
       setDeliveryData(response.data);
     } catch (err) {
       setError('Failed to fetch delivery data.');

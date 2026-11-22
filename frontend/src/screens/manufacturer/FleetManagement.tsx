@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, SafeAreaView, StatusBar, ActivityIndicator } from 'react-native';
 import { useFleetData } from '../../hooks/useFleetData';
+import { useAuth } from '../../context/AuthContext';
 
 const FleetManagement = () => {
-  const manufacturerId = 'dummy-manufacturer-id'; // Should come from Auth context
+  const { user } = useAuth();
+  // Prefer the signed-in manufacturer's own id; fall back to the demo id.
+  const manufacturerId =
+    user?.role === 'manufacturer' && user?.id ? user.id : 'dummy-manufacturer-id';
   const { items, loading, error } = useFleetData(manufacturerId);
 
   if (error) {

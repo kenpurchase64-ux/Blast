@@ -2,12 +2,16 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { Plus, Trash2, Upload } from 'lucide-react-native';
 import { manufacturerService } from '../../services/manufacturer';
+import { useAuth } from '../../context/AuthContext';
 
 const InventoryBulkUpload = () => {
+  const { user } = useAuth();
   const [batchName, setBatchName] = useState('');
   const [items, setItems] = useState([{ name: '', model: '', condition: 'new' }]);
   const [loading, setLoading] = useState(false);
-  const [manufacturerId, setManufacturerId] = useState('mock_id_123'); // Should come from auth context
+  // Prefer the signed-in manufacturer's own id; fall back to the demo id.
+  const manufacturerId =
+    user?.role === 'manufacturer' && user?.id ? user.id : 'mock_id_123';
 
   const handleAddItem = () => {
     setItems([...items, { name: '', model: '', condition: 'new' }]);
