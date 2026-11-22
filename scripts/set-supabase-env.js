@@ -51,6 +51,25 @@ if (url.includes(KNOWN_BAD_REF)) {
   process.exit(1);
 }
 
+// Guard against template placeholders being passed through as "real" values.
+const PLACEHOLDER_RE = /YOUR-|<kept-ref>|\.\.\./i;
+if (PLACEHOLDER_RE.test(url) || PLACEHOLDER_RE.test(anon) || PLACEHOLDER_RE.test(service)) {
+  console.error(
+    '❌ Those look like placeholder values, not real credentials.\n' +
+      '\n' +
+      'Copy the REAL values from the Supabase Dashboard:\n' +
+      '  1. Project URL      -> Project Settings -> API -> "Project URL"\n' +
+      '     (looks like https://abcdefghijklmnopqrst.supabase.co)\n' +
+      '  2. anon key         -> same page -> "Project API keys" -> anon / publishable\n' +
+      '     (a ~200-character token starting with eyJ… or sb_publishable_…)\n' +
+      '  3. service_role key -> same page -> service_role / secret\n' +
+      '\n' +
+      'Then re-run this command with those values (keep the quotes):\n' +
+      '  node scripts/set-supabase-env.js --url "<real project url>" --anon "<real anon key>" --service "<real service key>"',
+  );
+  process.exit(1);
+}
+
 if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
   console.warn(
     `⚠️  "${url}" does not look like a Supabase project URL (expected https://<ref>.supabase.co). Continuing anyway...`,
