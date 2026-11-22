@@ -47,6 +47,16 @@ Environment variables (`backend/.env`):
 | `STRIPE_WEBHOOK_SECRET`     | Verifies Stripe webhook signatures (`POST /stripe/webhook`)     |
 | `PORT`                      | API port (default 3000)                                         |
 
+> **Tip — switching projects:** to point the app at a (new or restored)
+> Supabase project without hand-editing env files, run:
+>
+> ```bash
+> node scripts/set-supabase-env.js --url https://<ref>.supabase.co --anon <anon-key> --service <service-role-key>
+> ```
+>
+> It writes only the gitignored `backend/.env` and `frontend/.env`, refuses the
+> known-dead project ref, and never puts keys in git or source.
+
 Apply the SQL migrations in the **Supabase SQL Editor** (Dashboard → SQL Editor → New query → paste → Run), in this order:
 
 1. `backend/migrations/20261122_initial_schema.sql` — all 11 tables, indexes, `updated_at` triggers, the `filter_gear_by_location` + `create_campaign_with_mappings` RPCs, the auth→profile trigger, RLS policies, and the public `equipment_images` storage bucket

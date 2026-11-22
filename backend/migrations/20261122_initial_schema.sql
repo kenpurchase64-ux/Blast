@@ -211,6 +211,98 @@ create table if not exists public.fleet_items (
 );
 
 -- ----------------------------------------------------------------------------
+-- 2b. UPGRADE EXISTING INSTALLATIONS (safe on projects that already hold data)
+--     Adds any missing columns with sensible defaults. Never modifies or
+--     drops existing rows. Constraints/FKs below only apply to tables created
+--     fresh by this file; run this even if your tables already exist.
+-- ----------------------------------------------------------------------------
+alter table public.profiles  add column if not exists email      text;
+alter table public.profiles  add column if not exists full_name  text;
+alter table public.profiles  add column if not exists bio        text;
+alter table public.profiles  add column if not exists avatar_url text;
+alter table public.profiles  add column if not exists role       text default 'renter';
+
+alter table public.gear      add column if not exists model            text;
+alter table public.gear      add column if not exists description      text;
+alter table public.gear      add column if not exists category         text;
+alter table public.gear      add column if not exists location_name    text;
+alter table public.gear      add column if not exists latitude         double precision;
+alter table public.gear      add column if not exists longitude        double precision;
+alter table public.gear      add column if not exists provider_type    text default 'host';
+alter table public.gear      add column if not exists listing_type     text default 'standard';
+alter table public.gear      add column if not exists condition        text default 'new';
+alter table public.gear      add column if not exists status           text default 'available';
+alter table public.gear      add column if not exists is_available     boolean default true;
+alter table public.gear      add column if not exists is_large_item    boolean default false;
+alter table public.gear      add column if not exists price_per_hour   numeric(10,2) default 0;
+alter table public.gear      add column if not exists price_per_day    numeric(10,2) default 0;
+alter table public.gear      add column if not exists price_per_week   numeric(10,2) default 0;
+alter table public.gear      add column if not exists price_per_month  numeric(10,2) default 0;
+alter table public.gear      add column if not exists try_out_price    numeric(10,2) default 0;
+alter table public.gear      add column if not exists free_hours       integer default 2;
+alter table public.gear      add column if not exists image_url        text;
+alter table public.gear      add column if not exists image_urls       text[] default '{}';
+alter table public.gear      add column if not exists manufacturer_id  uuid;
+
+alter table public.bookings  add column if not exists total_price               numeric(10,2) default 0;
+alter table public.bookings  add column if not exists delivery_fee              numeric(10,2) default 0;
+alter table public.bookings  add column if not exists logistics_type            text default 'standard';
+alter table public.bookings  add column if not exists requires_trailer          boolean default false;
+alter table public.bookings  add column if not exists is_large_item             boolean default false;
+alter table public.bookings  add column if not exists stripe_payment_intent_id  text;
+alter table public.bookings  add column if not exists metadata                  jsonb;
+
+alter table public.campaigns add column if not exists description          text;
+alter table public.campaigns add column if not exists start_date           timestamptz;
+alter table public.campaigns add column if not exists end_date             timestamptz;
+alter table public.campaigns add column if not exists campaign_type       text;
+alter table public.campaigns add column if not exists is_active           boolean default false;
+alter table public.campaigns add column if not exists discount_percentage numeric(5,2) default 0;
+alter table public.campaigns add column if not exists free_duration_hours numeric(6,2) default 0;
+alter table public.campaigns add column if not exists status              text default 'draft';
+
+alter table public.deliveries        add column if not exists booking_id          uuid;
+alter table public.deliveries        add column if not exists delivery_partner_id uuid;
+alter table public.deliveries        add column if not exists status              text default 'pending';
+alter table public.deliveries        add column if not exists transport_type      text default 'standard';
+alter table public.deliveries        add column if not exists delivery_type       text;
+alter table public.deliveries        add column if not exists scheduled_at        timestamptz;
+alter table public.deliveries        add column if not exists estimated_cost      numeric(10,2);
+alter table public.deliveries        add column if not exists final_cost          numeric(10,2);
+alter table public.deliveries        add column if not exists latitude            double precision;
+alter table public.deliveries        add column if not exists longitude           double precision;
+
+alter table public.delivery_partners add column if not exists phone          text;
+alter table public.delivery_partners add column if not exists email          text;
+alter table public.delivery_partners add column if not exists transport_type text default 'standard';
+alter table public.delivery_partners add column if not exists is_available   boolean default true;
+
+alter table public.inventory_batches add column if not exists manufacturer_id uuid;
+alter table public.inventory_batches add column if not exists total_items     integer default 0;
+alter table public.inventory_batches add column if not exists status          text default 'pending';
+
+alter table public.manufacturer_contracts add column if not exists contract_type   text;
+alter table public.manufacturer_contracts add column if not exists description     text;
+alter table public.manufacturer_contracts add column if not exists start_date      timestamptz;
+alter table public.manufacturer_contracts add column if not exists end_date        timestamptz;
+alter table public.manufacturer_contracts add column if not exists status          text default 'pending';
+alter table public.manufacturer_contracts add column if not exists terms           text;
+alter table public.manufacturer_contracts add column if not exists manufacturer_id uuid;
+
+alter table public.leads       add column if not exists first_name text;
+alter table public.leads       add column if not exists last_name  text;
+alter table public.leads       add column if not exists email      text;
+alter table public.leads       add column if not exists phone      text;
+alter table public.leads       add column if not exists source     text;
+alter table public.leads       add column if not exists status     text default 'new';
+
+alter table public.fleet_items add column if not exists manufacturer_id       uuid;
+alter table public.fleet_items add column if not exists gear_id               uuid;
+alter table public.fleet_items add column if not exists current_status        text default 'available';
+alter table public.fleet_items add column if not exists last_maintenance_date date;
+alter table public.fleet_items add column if not exists next_maintenance_date date;
+
+-- ----------------------------------------------------------------------------
 -- 11. indexes
 -- ----------------------------------------------------------------------------
 create index if not exists idx_gear_category          on public.gear(category);
