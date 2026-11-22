@@ -20,7 +20,13 @@ on conflict (id) do nothing;
 
 -- ----------------------------------------------------------------------------
 -- 2. gear (categories match the marketplace filter chips)
+-- NOTE: the legacy schema links gear.manufacturer_id -> manufacturers(id),
+-- so a matching manufacturers row is inserted first.
 -- ----------------------------------------------------------------------------
+insert into public.manufacturers (id, name, is_verified) values
+  ('11111111-1111-1111-1111-111111111111', 'Lakeside Gear Co.', true)
+on conflict (id) do nothing;
+
 insert into public.gear
   (id, name, model, description, category, location_name, latitude, longitude,
    provider_type, listing_type, condition, status, is_available, is_large_item,

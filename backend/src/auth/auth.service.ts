@@ -21,16 +21,19 @@ export class AuthService {
    * the profiles table (with the requested role) so the RolesGuard works.
    */
   async register(email: string, password: string, role?: string) {
+    const profileRole = role || 'renter';
+
     const { data, error } = await this.adminClient.auth.admin.createUser({
       email,
       password,
       email_confirm: true,
+      // The handle_new_user trigger reads the role from raw_user_meta_data.
+      user_metadata: { role: profileRole },
     });
 
     if (error) throw new UnauthorizedException(error.message);
 
     const user = data.user;
-    const profileRole = role || 'renter';
 
     // Create/ensure the profile row using the service-role client.
     if (user) {
@@ -40,6 +43,18 @@ export class AuthService {
           { id: user.id, email, role: profileRole },
           { onConflict: 'id' },
         );
+
+      // The legacy schema links gear.manufacturer_id -> manufacturers(id).
+      // Make sure every manufacturer account also has a manufacturers row so
+      // gear created by them passes the foreign key.
+      if (profileRole === 'manufacturer') {
+        await this.adminClient
+          .from('manufacturers')
+          .upsert(
+            { id: user.id, name: email, owner_id: user.id, is_verified: false },
+            { onConflict: 'id' },
+          );
+      }
     }
 
     return {

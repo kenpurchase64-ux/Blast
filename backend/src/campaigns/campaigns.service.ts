@@ -69,7 +69,14 @@ export class CampaignsService {
     return count;
   }
 
-  async listCampaigns(manufacturerId: string, limit: number = 10, offset: number = 0, filters: any = {}) {
+  async listCampaigns(
+    manufacturerId: string,
+    options: { limit?: number; offset?: number; filters?: any } = {},
+  ) {
+    const limit = options.limit ?? 10;
+    const offset = options.offset ?? 0;
+    const filters = options.filters ?? {};
+
     let query = this.supabase
       .from('campaigns')
       .select('*')

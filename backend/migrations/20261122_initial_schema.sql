@@ -302,6 +302,35 @@ alter table public.fleet_items add column if not exists current_status        te
 alter table public.fleet_items add column if not exists last_maintenance_date date;
 alter table public.fleet_items add column if not exists next_maintenance_date date;
 
+-- Legacy reconciliation:
+-- a) a pre-existing profiles.role may be a custom enum (user_role); the app
+--    writes plain text roles, so convert the column to text (values preserved).
+do $$ begin
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'role' and data_type = 'USER-DEFINED') then
+    alter table public.profiles alter column role type text;
+  end if;
+end $$;
+
+-- b) legacy gear tables may carry a hard-NOT-NULL base_price column; the app
+--    prices via price_per_hour/day/week/month, so make the legacy one optional.
+-- b) legacy gear tables may carry a hard-NOT-NULL base_price column; the app
+--    prices via price_per_hour/day/week/month, so make the legacy one optional.
+do $$ begin
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'gear'
+               and column_name = 'base_price') then
+    alter table public.gear alter column base_price drop not null;
+    alter table public.gear alter column base_price set default 0;
+  end if;
+end $$;
+
+-- c) legacy tables may lack the standard Supabase role privileges.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+
 -- ----------------------------------------------------------------------------
 -- 11. indexes
 -- ----------------------------------------------------------------------------
@@ -323,9 +352,20 @@ create index if not exists idx_contracts_manufacturer on public.manufacturer_con
 -- ----------------------------------------------------------------------------
 create or replace function public.set_updated_at()
 returns trigger language plpgsql as $$
+declare
+  has_col boolean;
 begin
-  new.updated_at = now();
-  return new;
+  -- Tolerant of legacy tables that lack an updated_at column.
+  select exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public'
+      and table_name = TG_TABLE_NAME
+      and column_name = 'updated_at'
+  ) into has_col;
+  if has_col then
+    NEW.updated_at := now();
+  end if;
+  return NEW;
 end;
 $$;
 

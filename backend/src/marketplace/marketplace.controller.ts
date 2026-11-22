@@ -1,5 +1,6 @@
-import { Controller, Get, Query, ParseIntPipe, ParseFloatPipe } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import { MarketplaceService } from './marketplace.service';
+import { parseOptionalInt } from '../common/parse-optional';
 
 @Controller('marketplace')
 export class MarketplaceController {
@@ -11,8 +12,8 @@ export class MarketplaceController {
     @Query('search') search?: string,
     @Query('providerType') providerType?: string,
     @Query('listingType') listingType?: string,
-    @Query('limit', ParseIntPipe) limit?: number,
-    @Query('offset', ParseIntPipe) offset?: number,
+    @Query('limit') limitRaw?: string,
+    @Query('offset') offsetRaw?: string,
     @Query('sortBy') sortBy?: string,
   ) {
     return this.marketplaceService.getMarketplaceGear({
@@ -20,8 +21,8 @@ export class MarketplaceController {
       search,
       providerType,
       listingType,
-      limit,
-      offset,
+      limit: parseOptionalInt(limitRaw),
+      offset: parseOptionalInt(offsetRaw),
       sortBy,
     });
   }
@@ -44,16 +45,18 @@ export class MarketplaceController {
   @Get('price-preview')
   async getPricePreview(
     @Query('gearId') gearId: string,
-    @Query('hours', ParseFloatPipe) hours: number,
+    @Query('hours') hoursRaw?: string,
     @Query('logisticsType') logisticsType?: string,
     @Query('listingType') listingType?: string,
   ) {
+    const hours = Number(hoursRaw);
     return this.marketplaceService.getPricePreview(
       gearId,
-      hours,
+      Number.isFinite(hours) ? hours : 0,
       logisticsType || 'standard',
       listingType,
     );
   }
 }
+
 
