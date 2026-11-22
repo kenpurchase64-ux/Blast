@@ -5,6 +5,8 @@ import { LogisticsService } from '../logistics/logistics.service';
 import { PricingService } from '../pricing/pricing.service';
 import { GearService } from '../gear/gear.service';
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 @Injectable()
 export class BookingService {
   constructor(
@@ -63,6 +65,12 @@ export class BookingService {
   async createBooking(bookingData: any) {
     const { gear_id, user_id, start_date, end_date, logistics_type, campaign_id, listing_type } = bookingData;
 
+    // Until the frontend auth context is wired, clients may send placeholder
+    // user ids (e.g. 'dummy_user_id'). Store a real uuid or null so the
+    // bookings.user_id uuid column always receives a valid value.
+    const safeUserId =
+      typeof user_id === 'string' && UUID_REGEX.test(user_id) ? user_id : null;
+
     // 1. Fetch Gear details
     const { data: gear, error: gearError } = await this.supabase
       .from('gear')
@@ -113,7 +121,7 @@ export class BookingService {
       .insert([
         {
           gear_id,
-          user_id,
+          user_id: safeUserId,
           start_date,
           end_date,
           total_price: totalPrice,
@@ -141,7 +149,7 @@ export class BookingService {
       'usd',
       {
         booking_id: booking.id,
-        user_id,
+        user_id: safeUserId,
         gear_id,
         delivery_fee: String(deliveryFee),
       },

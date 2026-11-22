@@ -47,8 +47,12 @@ Environment variables (`backend/.env`):
 | `STRIPE_WEBHOOK_SECRET`     | Verifies Stripe webhook signatures (`POST /stripe/webhook`)     |
 | `PORT`                      | API port (default 3000)                                         |
 
-Apply the SQL migrations under `backend/migrations/` in the Supabase SQL editor
-(`fix_gear_table.sql`, `20261102_create_campaign_rpc.sql`).
+Apply the SQL migrations in the **Supabase SQL Editor** (Dashboard → SQL Editor → New query → paste → Run), in this order:
+
+1. `backend/migrations/20261122_initial_schema.sql` — all 11 tables, indexes, `updated_at` triggers, the `filter_gear_by_location` + `create_campaign_with_mappings` RPCs, the auth→profile trigger, RLS policies, and the public `equipment_images` storage bucket
+2. `backend/migrations/20261122_seed_demo_data.sql` — demo manufacturer + 6 gear items + an active campaign + fleet items + delivery partners + leads (so the marketplace renders immediately)
+3. `backend/migrations/fix_gear_table.sql` and `backend/migrations/20261102_create_campaign_rpc.sql` — legacy migrations; already superseded by (1), only needed on a pre-existing database
+
 
 ## 2. Frontend setup
 
@@ -128,10 +132,15 @@ node scripts/check-secrets.js   # exit 1 if any secret is hardcoded in source
   confirm/create the project, and update `SUPABASE_URL`, `SUPABASE_ANON_KEY`
   and `SUPABASE_SERVICE_ROLE_KEY` in `backend/.env` (and `frontend/.env`).
   Once the URL is valid, `GET /health` should report `"database": "up"`.
+- The full database schema now lives in
+  `backend/migrations/20261122_initial_schema.sql` (+ demo data in
+  `20261122_seed_demo_data.sql`) — run both in the Supabase SQL Editor.
 - Booking payments use Stripe test flow (`confirmPayment` with the client
   secret returned by `POST /booking`); Connect-based split payouts are stubbed.
-- `user_id` for bookings currently comes from the client; wire it to the
-  authenticated user (`req.user.id`) once an auth context is added to the app.
-- The gear location search relies on the `filter_gear_by_location` RPC — create
-  it in Supabase if GPS search returns errors.
+- `user_id` for bookings currently comes from the client; the backend stores
+  `null` for non-uuid placeholders. Wire it to the authenticated user
+  (`req.user.id`) once an auth context is added to the app.
+- The gear location search uses the `filter_gear_by_location` RPC — included
+  in the initial schema migration.
+
 

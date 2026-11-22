@@ -1,34 +1,53 @@
-import { IsArray, IsNumber, IsObject, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsNumber, IsObject, IsOptional, IsString } from 'class-validator';
 import { ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class GearItemDto {
+  // The app's bulk-upload screen sends minimal rows: name, model, condition.
+  // Everything else is optional and falls back to column defaults.
   @IsString()
-  title: string;
+  @IsNotEmpty()
+  name: string;
 
   @IsString()
-  description: string;
+  @IsOptional()
+  model?: string;
 
   @IsString()
-  provider_type: 'host' | 'manufacturer' | 'delivery';
+  @IsOptional()
+  description?: string;
 
   @IsString()
-  condition: 'new' | 'used' | 'well_used';
+  @IsOptional()
+  category?: string;
 
   @IsString()
-  listing_type: 'standard' | 'try_out' | 'lease';
+  @IsOptional()
+  provider_type?: 'host' | 'manufacturer' | 'delivery';
+
+  @IsString()
+  @IsOptional()
+  condition?: 'new' | 'used' | 'well_used';
+
+  @IsString()
+  @IsOptional()
+  listing_type?: 'standard' | 'try_out' | 'lease';
 
   @IsNumber()
-  price_per_hour: number;
+  @IsOptional()
+  price_per_hour?: number;
 
   @IsString()
+  @IsOptional()
   is_large_item?: string; // "true" or "false" from JSON
 
   @IsString()
+  @IsOptional()
   requires_trailer?: string;
 
   @IsArray()
-  image_urls: string[];
+  @IsOptional()
+  image_urls?: string[];
 }
 
 export class BulkUploadDto {
