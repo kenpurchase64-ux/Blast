@@ -26,6 +26,21 @@ export class MarketplaceController {
     });
   }
 
+  @Get('count')
+  async countMarketplaceGear(
+    @Query('category') category?: string,
+    @Query('search') search?: string,
+    @Query('providerType') providerType?: string,
+    @Query('listingType') listingType?: string,
+  ) {
+    return this.marketplaceService.countMarketplaceGear({
+      category,
+      search,
+      providerType,
+      listingType,
+    });
+  }
+
   @Get('price-preview')
   async getPricePreview(
     @Query('gearId') gearId: string,

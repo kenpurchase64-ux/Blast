@@ -108,6 +108,38 @@ export class MarketplaceService {
   }
 
   /**
+   * Counts marketplace gear matching the filters (for list headers/pagination).
+   * Uses the same filter set as getMarketplaceGear but no pagination.
+   */
+  async countMarketplaceGear(filters: {
+    category?: string;
+    search?: string;
+    providerType?: string;
+    listingType?: string;
+  }) {
+    let query = this.supabase
+      .from('gear')
+      .select('*', { count: 'exact', head: true });
+
+    if (filters.category) {
+      query = query.eq('category', filters.category);
+    }
+    if (filters.providerType) {
+      query = query.eq('provider_type', filters.providerType);
+    }
+    if (filters.listingType) {
+      query = query.eq('listing_type', filters.listingType);
+    }
+    if (filters.search) {
+      query = query.ilike('name', `%${filters.search}%`);
+    }
+
+    const { count, error } = await query;
+    if (error) throw error;
+    return { total: count ?? 0 };
+  }
+
+  /**
    * Lightweight price estimate used by the app's booking screen before a
    * booking is actually created.
    */

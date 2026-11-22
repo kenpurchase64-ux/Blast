@@ -25,6 +25,7 @@ interface Gear {
 
 export const useMarketplaceData = () => {
   const [gear, setGear] = useState<Gear[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -68,6 +69,28 @@ export const useMarketplaceData = () => {
     fetchMarketplaceGear();
   }, [fetchMarketplaceGear]);
 
+  // Fetch the filtered total count whenever filters change (not on paging).
+  const fetchTotal = useCallback(async () => {
+    try {
+      const countParams = new URLSearchParams(
+        Object.entries(filters).filter(
+          ([key, v]) => key !== 'sortBy' && v !== '' && v !== undefined && v !== null,
+        ) as [string, string][],
+      );
+      const res = await fetch(`${API_BASE_URL}/marketplace/count?${countParams.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        setTotal(data?.total ?? 0);
+      }
+    } catch {
+      // Non-critical: the list still works without the count.
+    }
+  }, [filters]);
+
+  useEffect(() => {
+    fetchTotal();
+  }, [fetchTotal]);
+
   const handleFiltersChange = (newFilters: Partial<typeof filters>) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
     setPage(1);
@@ -75,6 +98,7 @@ export const useMarketplaceData = () => {
 
   return {
     gear,
+    total,
     loading,
     error,
     filters,

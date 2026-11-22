@@ -7,7 +7,7 @@ const { width } = Dimensions.get('window');
 const COLUMN_WIDTH = (width - 48) / 2;
 
 const MarketplaceScreen = ({ navigation }: any) => {
-  const { gear, loading, error, filters, handleFiltersChange, setPage, refresh } = useMarketplaceData();
+  const { gear, total, loading, error, filters, handleFiltersChange, setPage, refresh } = useMarketplaceData();
 
   const handleClearFilters = () => {
     handleFiltersChange({
@@ -39,7 +39,10 @@ const MarketplaceScreen = ({ navigation }: any) => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Explore Gear</Text>
+        <View>
+          <Text style={styles.title}>Explore Gear</Text>
+          {total > 0 && <Text style={styles.countText}>{total} items available</Text>}
+        </View>
       </View>
 
       {/* Filter Bar */}
@@ -147,6 +150,11 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 20,
+  },
+  countText: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 2,
   },
   title: {
     fontSize: 32,

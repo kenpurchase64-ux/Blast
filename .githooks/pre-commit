@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs before every commit when core.hooksPath is set to .githooks
+# (see README: git config core.hooksPath .githooks)
+node scripts/check-secrets.js

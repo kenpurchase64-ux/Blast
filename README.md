@@ -112,6 +112,14 @@ cd frontend && npm run typecheck  # type-checks the app
 curl http://localhost:3000/health # {"status":"ok","database":"up",...}
 ```
 
+CI runs the same checks (backend build, frontend typecheck, secret scan) on
+every push — see `.github/workflows/ci.yml`. To also run the secret scan
+before every local commit:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Security rules
 
 Secrets must **never** be hardcoded into source files — especially frontend files:
