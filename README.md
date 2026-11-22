@@ -98,6 +98,27 @@ cd frontend && npm run typecheck  # type-checks the app
 curl http://localhost:3000/health # {"status":"ok","database":"up",...}
 ```
 
+## Security rules
+
+Secrets must **never** be hardcoded into source files — especially frontend files:
+
+| Material                                        | Where it may live                       |
+| ----------------------------------------------- | --------------------------------------- |
+| `TOGETHER_API_KEY` (or any LLM provider key)     | `backend/.env` only — read via `ConfigService` |
+| Supabase `sb_secret_…` / `SUPABASE_SERVICE_ROLE_KEY` | `backend/.env` only                |
+| Stripe secret keys (`sk_live_…` / `sk_test_…`)   | `backend/.env` only                     |
+| Supabase **anon** key / Stripe **publishable** key | `frontend/.env` via `EXPO_PUBLIC_*` (public by design) |
+
+- Frontend code must reference secrets **only** through `process.env.EXPO_PUBLIC_*`.
+- Real env files are gitignored (`.gitignore` covers `backend/.env`, `frontend/.env`);
+  only `*.env.example` placeholders are committed.
+- Verify compliance before committing:
+
+```bash
+node scripts/check-secrets.js   # exit 1 if any secret is hardcoded in source
+```
+
+
 ## Current status / known limitations
 
 - **Supabase connectivity**: the project URL in `backend/.env`
