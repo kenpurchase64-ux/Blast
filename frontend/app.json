@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "AdventureShare",
+    "slug": "adventure-share",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.adventureshare.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "AdventureShare uses your location to find gear and deliveries near you."
+      }
+    },
+    "android": {
+      "package": "com.adventureshare.app",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

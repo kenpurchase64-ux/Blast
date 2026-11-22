@@ -1,0 +1,310 @@
+import React from 'react';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, TextInput, Image, Dimensions } from 'react-native';
+import { useMarketplaceData } from '../../hooks/useMarketplaceData';
+import { Colors } from '../../theme/colors';
+
+const { width } = Dimensions.get('window');
+const COLUMN_WIDTH = (width - 48) / 2;
+
+const MarketplaceScreen = ({ navigation }: any) => {
+  const { gear, loading, error, filters, handleFiltersChange, setPage, refresh } = useMarketplaceData();
+
+  const handleClearFilters = () => {
+    handleFiltersChange({
+      category: '',
+      search: '',
+      providerType: '',
+      listingType: '',
+      sortBy: 'created_at',
+    });
+    setPage(1);
+  };
+
+  if (loading && gear.length === 0) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
+
+  if (error && gear.length === 0) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.errorText}>Error: {error}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Explore Gear</Text>
+      </View>
+
+      {/* Filter Bar */}
+      <View style={styles.filterContainer}>
+        <View style={styles.searchInputWrapper}>
+          <TextInput
+            placeholder="Search gear..."
+            style={styles.searchInput}
+            value={filters.search}
+            onChangeText={(text) => handleFiltersChange({ search: text })}
+          />
+          <TouchableOpacity 
+            style={styles.clearButton}
+            onPress={handleClearFilters}
+            disabled={!filters.search}
+          >
+            <Text style={styles.clearButtonText}>Clear</Text>
+          </TouchableOpacity>
+        </View>
+        
+        <View style={styles.filterRow}>
+          <TouchableOpacity 
+            style={[styles.filterButton, filters.category === 'Kayaks' && styles.filterButtonActive]}
+            onPress={() => handleFiltersChange({ category: 'Kayaks' })}
+          >
+            <Text style={filters.category === 'Kayaks' ? styles.filterButtonTextActive : styles.filterButtonText}>Kayaks</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={[styles.filterButton, filters.category === 'Paddleboards' && styles.filterButtonActive]}
+            onPress={() => handleFiltersChange({ category: 'Paddleboards' })}
+          >
+            <Text style={filters.category === 'Paddleboards' ? styles.filterButtonTextActive : styles.filterButtonText}>Paddleboards</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={[styles.filterButton, filters.category === 'Other' && styles.filterButtonActive]}
+            onPress={() => handleFiltersChange({ category: 'Other' })}
+          >
+            <Text style={filters.category === 'Other' ? styles.filterButtonTextActive : styles.filterButtonText}>Other</Text>
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity 
+          style={styles.sortByButton}
+          onPress={() => {
+            const currentSort = filters.sortBy;
+            const nextSort = currentSort === 'price_low' ? 'price_high' : currentSort === 'price_high' ? 'created_at' : 'price_low';
+            handleFiltersChange({ sortBy: nextSort });
+          }}
+        >
+          <Text style={styles.sortByText}>Sort by: {filters.sortBy.replace('_', ' ').toUpperCase()}</Text>
+        </TouchableOpacity>
+      </View>
+
+      <FlatList
+        data={gear}
+        keyExtractor={(item: any) => item.id}
+        contentContainerStyle={styles.listContent}
+        numColumns={2}
+        renderItem={({ item }: any) => (
+          <TouchableOpacity 
+            style={styles.card}
+            onPress={() => navigation.navigate('GearDetail', { gear: item })}
+          >
+            <View style={styles.imageContainer}>
+              <Image 
+                source={{ uri: item.image_url || 'https://via.placeholder.com/150' }}
+                style={styles.image}
+                resizeMode="cover"
+              />
+              {item.is_campaign_item && (
+                <View style={styles.campaignBadge}>
+                  <Text style={styles.campaignBadgeText}>CAMPAIGN</Text>
+                </View>
+              )}
+            </View>
+            <View style={styles.cardContent}>
+              <Text style={styles.categoryText}>{item.category}</Text>
+              <Text style={styles.itemName} numberOfLines={1}>{item.name}</Text>
+              <View style={styles.priceRow}>
+                <Text style={styles.priceText}>${Number(item.display_price || 0).toFixed(2)}</Text>
+                <Text style={styles.conditionText}>{item.condition}</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        )}
+        ListEmptyComponent={<Text style={styles.emptyText}>No gear found matching your filters.</Text>}
+        onEndReached={() => setPage(p => p + 1)}
+        onEndReachedThreshold={0.5}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8F9FA',
+    paddingHorizontal: 16,
+    paddingTop: 20,
+  },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  header: {
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#1A1A1A',
+  },
+  filterContainer: {
+    backgroundColor: '#fff',
+    padding: 16,
+    borderRadius: 16,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  searchInputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  searchInput: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    borderRadius: 10,
+    padding: 10,
+    fontSize: 14,
+    backgroundColor: '#F9F9F9',
+  },
+  clearButton: {
+    marginLeft: 8,
+  },
+  clearButtonText: {
+    color: Colors.primary,
+    fontWeight: 'bold',
+  },
+  filterRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 12,
+  },
+  filterButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    backgroundColor: '#fff',
+  },
+  filterButtonActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  filterButtonText: {
+    color: '#666',
+    fontWeight: '600',
+    fontSize: 12,
+  },
+  filterButtonTextActive: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 12,
+  },
+  sortByButton: {
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#EEE',
+    marginTop: 8,
+  },
+  sortByText: {
+    color: Colors.primary,
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+  listContent: {
+    paddingBottom: 20,
+    paddingHorizontal: 4,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 3,
+    overflow: 'hidden',
+    width: COLUMN_WIDTH,
+    height: 240,
+  },
+  imageContainer: {
+    height: 140,
+    backgroundColor: '#EEE',
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+  },
+  campaignBadge: {
+    position: 'absolute',
+    top: 8,
+    left: 8,
+    backgroundColor: '#FF9900',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  campaignBadgeText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  cardContent: {
+    padding: 10,
+    flex: 1,
+  },
+  categoryText: {
+    fontSize: 10,
+    color: '#999',
+    textTransform: 'uppercase',
+    marginBottom: 2,
+  },
+  itemName: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#1A1A1A',
+    marginBottom: 6,
+  },
+  priceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  priceText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: Colors.primary,
+  },
+  conditionText: {
+    fontSize: 10,
+    color: '#666',
+  },
+  errorText: {
+    color: '#D93025',
+    fontSize: 16,
+    textAlign: 'center',
+  },
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 40,
+    color: '#999',
+    fontSize: 16,
+  },
+});
+
+export default MarketplaceScreen;

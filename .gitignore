@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Build output
+backend/dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Temporary working files
+_filelist.txt
+_gitinfo.txt
+_npmcheck*.txt
+
+# Local env files (never commit)
+backend/.env
+frontend/.env
+*.txt.tmp
+_*.txt
