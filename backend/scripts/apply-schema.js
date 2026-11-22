@@ -75,9 +75,10 @@ function usage() {
 
 if (!uri && !(refArg && password)) { usage(); process.exit(1); }
 
-// If the user passes the dashboard URI with the [YOUR-PASSWORD] placeholder
-// plus --password, swap the placeholder out before validating.
-if (password && uri) uri = uri.replace(/\[YOUR-PASSWORD\]/gi, 'PLACEHOLDER_PW');
+// If the user passes the dashboard URI with a bracketed password placeholder
+// ([YOUR-PASSWORD], [YOUR-DATABASE-PASSWORD], …) plus --password, swap the
+// placeholder out before validating — the password override replaces it anyway.
+if (password && uri) uri = uri.replace(/\[[A-Z][A-Z0-9_ -]*\]/g, 'PLACEHOLDER_PW');
 
 // ---- guards ----
 for (const [name, value] of [['--ref', refArg], ['--host', hostArg], ['connection string', uri]]) {
