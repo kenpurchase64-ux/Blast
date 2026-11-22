@@ -26,6 +26,11 @@ docs/       (reserved for docs)
 - A Supabase project (URL + anon key; service-role key recommended for the API)
 - A Stripe account (test keys are fine for development)
 
+> **Where commands run:** everything shown as `node …` in this README executes in
+> **your local terminal** (VS Code → Terminal, from this repo's root folder).
+> The **Supabase SQL Editor** (web dashboard) only ever receives SQL — never
+> shell commands.
+
 ## 1. Backend setup
 
 ```bash
