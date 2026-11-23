@@ -27,16 +27,30 @@
       "package": "com.adventureshare.app",
       "permissions": [
         "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
       ]
     },
     "extra": {
       "eas": {
-        "projectId": ""
+        "projectId": "d9ec1c79-e407-44ed-8729-848e243560a5"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
       }
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "owner": "adventureshares-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d9ec1c79-e407-44ed-8729-848e243560a5"
+    }
   }
 }
