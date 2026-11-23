@@ -146,9 +146,14 @@ git config core.hooksPath .githooks
 
 - **[docs/BUSINESS_ANALYSIS.md](docs/BUSINESS_ANALYSIS.md)** — market, users,
   competition, unit economics, seasonality, go-to-market, risks & KPIs
+  *(Mauritius home market)*
 - **[docs/PAYMENTS_STRATEGY.md](docs/PAYMENTS_STRATEGY.md)** — banking and
   payment-provider strategy for a Mauritius-based founder, including the
   single-merchant-account insight and phased gateway plan
+- **[docs/BUSINESS_ANALYSIS_USA_UK_AU.md](docs/BUSINESS_ANALYSIS_USA_UK_AU.md)**
+  — expansion analysis for the US, UK & Australia markets
+- **[docs/PAYMENTS_STRATEGY_USA_UK_AU.md](docs/PAYMENTS_STRATEGY_USA_UK_AU.md)**
+  — entity + Stripe Connect strategy for the US, UK & Australia
 
 ## Security rules
 
