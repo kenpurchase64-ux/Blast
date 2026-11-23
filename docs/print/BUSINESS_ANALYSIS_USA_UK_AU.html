@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Business Analysis — USA, UK &amp; Australia expansion markets</title><style>
+  body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #1a1a1a;
+         max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.9em; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
+  h2 { font-size: 1.35em; margin-top: 1.6em; page-break-after: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #f5f5f5; border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #bbb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #efefef; }
+  tr { page-break-inside: avoid; }
+  a { color: #1a5276; text-decoration: none; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+  @page { margin: 18mm; }
+  @media print { body { max-width: none; padding: 0; } }
+</style></head>
+<body>
+<h1>Business Analysis — USA, UK &amp; Australia expansion markets</h1>
+<p><em>Indicative working document — statistics are approximations and change; validate current figures before investor or board use. Companion to BUSINESS_ANALYSIS.md (Mauritius home market) and PAYMENTS_STRATEGY_USA_UK_AU.md.</em></p>
+<h2>1. Why these three markets</h2>
+<p>All three are <strong>Stripe countries</strong> (full Connect marketplace tooling), are English-speaking, have very large outdoor-recreation economies, and are major inbound-tourism destinations. Expansion there also unlocks <strong>Stripe Connect multi-country host payouts</strong> from a single platform entity.</p>
+<table><thead><tr><th></th><th>USA</th><th>UK</th><th>Australia</th></tr></thead><tbody><tr><td>Population</td><td>~335M</td><td>~68M</td><td>~27M</td></tr><tr><td>Outdoor recreation economy</td><td>~$1.1T gross output (BEA)</td><td>Large but not formally sized (outdoors is a lifestyle staple)</td><td>Strong surf/camp/4WD culture; Camplify proves P2P rental demand</td></tr><tr><td>Annual outdoor participants</td><td>~170M+ (54%+ of population)</td><td>Hiking/DofE/cycling mainstream</td><td>Beach/surf/camping mainstream</td></tr><tr><td>Inbound tourists/yr</td><td>~66–80M</td><td>~38M</td><td>~7–9M</td></tr><tr><td>Cross-vertical gear-rental platform</td><td>Fragmented verticals — no dominant player</td><td>Fragmented local shops</td><td>Fragmented; Camplify (vans) proves the model</td></tr><tr><td>Seasonality</td><td>Regional rotation — year-round demand</td><td>Summer + ski + festival seasons</td><td>Southern-hemisphere flip (summer Dec–Feb)</td></tr><tr><td>Entity difficulty for a Mauritius founder</td><td>Low (Stripe Atlas)</td><td><strong>Lowest</strong> (£ Ltd, no resident-director rule)</td><td><strong>High — resident-director rule</strong> (see payments doc)</td></tr></tbody></table>
+<h2>2. USA</h2>
+<p><strong>Market.</strong> The US outdoor recreation economy generates <strong>~$1.1 trillion in gross output</strong> (BEA), with 160–175M Americans participating annually. Gear rental demand concentrates in: ski (10–15M skiers/season), camping (~90M households camp), water sports (lakes/coast), and national-park trips (~300M recreation visits to NPS units).</p>
+<p><strong>Competition.</strong> Vertically fragmented — no cross-vertical winner:</p>
+<ul><li><em>Arrive Outdoors</em> — premium camping-gear rental, delivery + park partnerships (validates the delivery model)</li><li><em>Kit Lender</em> / <em>Black Tie Ski Rentals</em> — winter-gear rental with door-to-hotel delivery (validates ski logistics)</li><li><em>Outdoorsy / RVshare / GetMyBoat</em> — RV &amp; boat P2P marketplaces (adjacent, prove supply-onboarding at scale)</li><li>Local rental shops (reverb.com is used gear <em>sales</em>, not rental)</li></ul>
+<p><strong>Entry playbook.</strong> One region first — <strong>Lake Tahoe</strong> (matches the app's seed data): year-round (ski winter / lake summer), dense tourist flow from the Bay Area, delivery radius ~1 hour. Seed 100+ listings via local outfitters on revenue share. Sales tax is handled for you: <strong>marketplace facilitator laws</strong> exist in essentially every sales-tax state, so the platform collects/remits on host rentals — use Stripe Tax.</p>
+<p><strong>Economics sketch.</strong> Higher prices than Mauritius ($40–80/day ski gear, $25–60/day water sports) → 15–20% take rate yields strong per-booking revenue; delivery fees $15–40 are normalised for tourists.</p>
+<p><strong>Watch-outs.</strong> 1099-K reporting for hosts (thresholds phasing in — verify current IRS rule); state-by-state deposit/liability-waiver rules; national park vendor permits for delivery partners.</p>
+<h2>3. UK</h2>
+<p><strong>Market.</strong> 68M population with mainstream outdoors participation: National Parks (~15M visits/yr?), hiking/hillwalking culture, <strong>Duke of Edinburgh</strong> expeditions (youth gear rental spikes Apr–Sep), festival season (camping gear for Glastonbury-class events), coastal water sports, plus domestic ski trips (Scotland) and European ski holidays.</p>
+<p><strong>Competition.</strong> Local shops (ski hire, Cornish surf hire) and council "equipment libraries"; P2P general rental (<strong>Fat Llama</strong>) exited consumer P2P — a lesson: <strong>unmanaged P2P is hard; a managed, delivery-backed B2C marketplace is the viable shape</strong>. No national cross-vertical platform.</p>
+<p><strong>Entry playbook.</strong> <strong>Lake District</strong> (year-round hiking + water sports, dense supply) or <strong>Cornwall</strong> (summer surf). Festival gear rental as a beachhead — festivals concentrate demand spatially and temporally (perfect for delivery + pickup logistics).</p>
+<p><strong>Watch-outs.</strong> <strong>Consumer Rights Act 2015</strong>: 14-day cancellation rights for distance contracts with consumers (build this into booking UX); VAT 20% (consider UK Ltd + VAT registration mechanics); DAC7-style platform reporting; gear standards (PFDs, helmet norms).</p>
+<h2>4. Australia</h2>
+<p><strong>Market.</strong> 27M population with peak outdoor participation: surf, camping, 4WD/touring, fishing, hiking. Proof-point: <strong>Camplify</strong> (P2P caravan/van rental) listed on the ASX — P2P outdoor rental works here. Tourist flows ~7–9M inbound/yr plus a huge domestic-drive market.</p>
+<p><strong>Competition.</strong> Camplify (vans) and GetMyBoat (boats) are adjacent; surf/camp gear hire is local-shop territory; no cross-vertical platform.</p>
+<p><strong>Entry playbook.</strong> <strong>Gold Coast / Byron Bay</strong> (surf + camping + tourism density) or Sydney Harbour (kayak/SUP). Note distances: outside metros, <strong>pickup + local delivery beats courier</strong> (similar to Mauritius dynamics).</p>
+<p><strong>Watch-outs.</strong></p>
+<ul><li><strong>Resident-director rule</strong>: an Australian Pty Ltd needs at least one director <em>ordinarily resident in Australia</em> — a solo Mauritius founder needs a local co-founder/director or partner entity (see payments doc).</li><li><strong>ACL consumer guarantees</strong> apply to rental services; state PFD/licensing rules; <strong>GST 10%</strong> (registration at A$75k turnover; platform GST rules); sharing-economy reporting to the ATO is phasing in.</li></ul>
+<h2>5. Sequencing recommendation</h2>
+<ol><li><strong>Mauritius first</strong> (home advantage, lowest CAC, existing supply).</li><li>Then <strong>US via Stripe Atlas + Connect</strong> — largest market, turnkey entity, and Connect can pay hosts in Mauritius and other countries cross-border.</li><li><strong>UK</strong> when EU/UK supply partners exist (cheapest entity to add later).</li><li><strong>Australia</strong> last or with a local partner (entity constraint).</li></ol>
+<p>Connect from a US/UK platform entity can pay hosts in <strong>100+ countries</strong> — meaning one entity serves many source markets, and your Mauritius hosts keep getting paid without a Mauritius entity ever being required.</p>
+<h2>6. Shared KPIs</h2>
+<p>Same as the main business analysis (listings density, conversion, GMV, take rate, completion rate, NPS) — tracked per region.</p>
+<p>=== PART 2 BELOW ===</p>
+</body></html>

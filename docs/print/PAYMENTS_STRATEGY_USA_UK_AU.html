@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Payments Strategy — USA, UK &amp; Australia (Stripe markets)</title><style>
+  body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #1a1a1a;
+         max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.9em; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
+  h2 { font-size: 1.35em; margin-top: 1.6em; page-break-after: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #f5f5f5; border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #bbb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #efefef; }
+  tr { page-break-inside: avoid; }
+  a { color: #1a5276; text-decoration: none; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+  @page { margin: 18mm; }
+  @media print { body { max-width: none; padding: 0; } }
+</style></head>
+<body>
+<h1>Payments Strategy — USA, UK &amp; Australia (Stripe markets)</h1>
+<p><em>Indicative guidance, not legal/tax advice. Fees, thresholds and incorporation rules change — verify current terms. Companion to PAYMENTS_STRATEGY.md (Mauritius) and BUSINESS_ANALYSIS_USA_UK_AU.md.</em></p>
+<h2>0. The headline difference vs Mauritius</h2>
+<p>All three countries are <strong>Stripe-supported</strong>, so the Mauritius constraints (manual settlement, no Connect) disappear. In each of these markets you can:</p>
+<ol><li>Register a platform entity locally,</li><li>Open a local Stripe account with <strong>full Connect marketplace tooling</strong>,</li><li>Pay hosts in <strong>100+ countries</strong> via Connect cross-border payouts — including Mauritius hosts, from any of these entities.</li></ol>
+<p>So the decision is purely: <em>which market to enter first and what entity it needs</em> — payments stop being the blocker.</p>
+<h2>1. Entity &amp; Stripe comparison for a Mauritius-based founder</h2>
+<table><thead><tr><th></th><th>USA</th><th>UK</th><th>Australia</th></tr></thead><tbody><tr><td>Entity</td><td>LLC or C-corp (Stripe Atlas ≈ US$500 turnkey, incl. EIN + bank setup)</td><td>Ltd (Companies House ≈ £50 online + registered-office service)</td><td>Pty Ltd (ASIC; registration fee + annual review)</td></tr><tr><td>Resident-director requirement</td><td><strong>None</strong></td><td><strong>None</strong></td><td><strong>Yes — at least one director ordinarily resident in Australia</strong></td></tr><tr><td>Banking for the entity</td><td>Mercury/Atlas partners</td><td>Wise/Tide/Starling (works for non-resident directors)</td><td>Local bank — typically needs the resident director</td></tr><tr><td>Stripe pricing (indicative)</td><td>2.9% + US$0.30 domestic cards</td><td>1.4% + £0.20 UK/EU cards (2.9% + £0.20 non-EU)</td><td>1.75% + A$0.30 domestic cards (2.9% + A$0.30 international)</td></tr><tr><td>Connect marketplace tooling</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><td>Host payouts (cross-border)</td><td>100+ countries</td><td>100+ countries</td><td>100+ countries</td></tr><tr><td>Ongoing compliance</td><td>Registered agent; franchise tax (DE LLC ≈ US$300/yr); 5472 + pro-forma 1120 for foreign-owned SMLLC</td><td>Annual accounts + confirmation statement; corporation tax 19–25%</td><td>ASIC annual review; tax resident via management — get advice</td></tr><tr><td>Taxes on bookings</td><td>State <strong>sales tax</strong> — marketplace-facilitator rules mean the platform collects/remits (use Stripe Tax)</td><td><strong>VAT 20%</strong> — VAT rules for facilitation/hosts need structuring (use Stripe Tax + an accountant)</td><td><strong>GST 10%</strong> — registration at A$75k turnover; platform/EDP GST rules</td></tr></tbody></table>
+<h2>2. Country playbooks</h2>
+<h3>USA</h3>
+<ol><li><strong>Entity</strong>: Stripe Atlas (LLC) — turnkey EIN + Mercury bank account; or DIY Delaware LLC + registered agent. Foreign founders are routine.</li><li><strong>Stripe</strong>: enable <strong>Connect</strong> (Express accounts for hosts = fastest onboarding; Standard for established outfitters). Platform fee via <code>application_fee</code> + <code>transfer_data</code> on the existing PaymentIntent flow.</li><li><strong>Taxes</strong>: enable <strong>Stripe Tax</strong> — marketplace-facilitator rules mean the platform collects/remits sales tax on host rentals in most states.</li><li><strong>Reporting</strong>: 1099-K to hosts (thresholds phasing in — verify current IRS figure); collect host W-9s during onboarding.</li><li><strong>Insurance</strong>: partner for damage protection (a strong trust feature).</li></ol>
+<h3>UK</h3>
+<ol><li><strong>Entity</strong>: Ltd via Companies House (~£50) + registered-office service (≈£50/yr) + Wise/Tide business account (non-resident directors are fine — the bank account is the usual snag, Wise solves it).</li><li><strong>Stripe UK</strong>: Connect + Stripe Tax; UK pricing is among the cheapest (1.4% + 20p on UK/EU cards).</li><li><strong>Taxes</strong>: VAT 20% — the treatment of marketplace rentals (agent vs principal, host VAT status) needs an accountant; corporation tax 19–25%.</li><li><strong>Consumer law</strong>: <strong>CRA 2015</strong> gives consumers a 14-day cancellation right for distance contracts — design booking UX and refund policy around it.</li><li><strong>Data</strong>: UK GDPR/ICO registration if handling host/consumer data.</li></ol>
+<h3>Australia</h3>
+<ol><li><strong>Entity constraint first</strong>: Pty Ltd needs a director ordinarily resident in Australia. Options: local co-founder, nominee/partner arrangement (get advice), or defer AU until you have one.</li><li><strong>Stripe AU</strong>: Connect + Stripe Tax; GST registration at A$75k turnover; <strong>GST 10%</strong> applies to rental services (platform/EDP rules may shift collection to you — verify with an accountant).</li><li><strong>Consumer law</strong>: <strong>ACL consumer guarantees</strong> apply — cannot contract out; build refund/replacement flows accordingly.</li><li><strong>Reporting</strong>: sharing-economy reporting to the ATO is rolling out for platforms — plan host data capture accordingly.</li><li><strong>Distances</strong>: outside metros, pickup + local delivery beats courier.</li></ol>
+<h2>3. Connect architecture (works identically in all three)</h2>
+<p>The codebase already creates <strong>PaymentIntents per booking</strong>. To go marketplace-native, add host Connect accounts:</p>
+<pre><code>1. Host onboards → Stripe Connect Express account (KYC handled by Stripe)
+2. Booking created  → PaymentIntent with:
+     application_fee_amount  = platform take-rate (15–20%)
+     transfer_data.destination = host's connected_account_id
+3. Host payouts     → Stripe pays out to the host's bank in their country</code></pre>
+<p><code>StripeService.createSplitPayment</code> is already stubbed as the seam for this. Cross-border payouts then let a US/UK platform pay Mauritius hosts and hosts in 100+ other countries — one entity, many markets.</p>
+<h2>4. Decision matrix</h2>
+<table><thead><tr><th>If your priority is…</th><th>Choose</th></tr></thead><tbody><tr><td>Largest market + fastest turnkey entity</td><td><strong>USA (Atlas + Connect)</strong></td></tr><tr><td>Cheapest, fastest entity to stand up</td><td><strong>UK Ltd</strong></td></tr><tr><td>AU demand specifically</td><td><strong>Australia with a local director/partner</strong></td></tr><tr><td>Minimal cost while validating</td><td>Stay on Mauritius manual settlement; expand when revenue justifies</td></tr></tbody></table>
+<h2>5. Action checklist</h2>
+<ol><li>Pick the first expansion market from the business analysis doc.</li><li>Open the entity + Stripe account; enable <strong>Connect + Stripe Tax</strong>.</li><li>Implement host Connect onboarding (Express) + switch the booking flow to <code>application_fee</code> + <code>transfer_data</code> (small change to <code>BookingService</code>).</li><li>Turn on Stripe Tax; capture host tax IDs at onboarding.</li><li>Revisit the PaymentProvider interface (payments doc) — Stripe stays the provider; Mauritius manual settlement becomes a legacy mode.</li></ol>
+</body></html>

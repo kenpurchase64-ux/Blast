@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Payments &amp; Banking Strategy — Mauritius-based founder</title><style>
+  body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #1a1a1a;
+         max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.9em; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
+  h2 { font-size: 1.35em; margin-top: 1.6em; page-break-after: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #f5f5f5; border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #bbb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #efefef; }
+  tr { page-break-inside: avoid; }
+  a { color: #1a5276; text-decoration: none; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+  @page { margin: 18mm; }
+  @media print { body { max-width: none; padding: 0; } }
+</style></head>
+<body>
+<h1>Payments &amp; Banking Strategy — Mauritius-based founder</h1>
+<p><em>Indicative guidance for founder planning, not legal/tax advice. Gateway fees, country lists and incorporation requirements change — verify current terms before committing.</em></p>
+<h2>0. The key insight (this simplifies everything)</h2>
+<p>A <strong>marketplace does not need banking in every country it serves.</strong></p>
+<ul><li>Customers pay <strong>the platform</strong> — so you need exactly <strong>one merchant account, in the country where your platform entity is registered</strong>.</li><li><strong>Hosts get paid out</strong> by the platform afterwards — via Stripe Connect, local bank transfer, Wise, or Payoneer, whichever fits each host.</li></ul>
+<p>So the real question is: <em>"Where should the AdventureShare platform entity be registered, given the founder is based in Mauritius?"</em> — not "how do I get banks in every country?"</p>
+<h2>1. Option comparison for the platform entity</h2>
+<table><thead><tr><th>Option</th><th>Setup</th><th>Ongoing</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td><strong>A. Mauritius entity + local gateway</strong> (DPO/Network International + MCB/SBM/ABC merchant account)</td><td>Fastest — real local entity, EDB-friendly</td><td>Bank + gateway fees (~3–4% + fixed)</td><td>Local currency settlement (MUR + multi-currency), local support, no offshore complexity</td><td>No Stripe Connect-style split automation → host payouts are manual/local; gateway fees higher than Stripe</td></tr><tr><td><strong>B. US entity via Stripe Atlas</strong> (~US$500 one-time)</td><td>Remote incorporation (LLC/C-corp) + EIN + US bank (e.g. Mercury)</td><td>US tax filings (5472 + pro-forma 1120 for foreign-owned SMLLC), registered agent</td><td><strong>Full Stripe + Connect</strong> (the code already works with Stripe!)</td><td>US compliance overhead; cross-border founder complexity; get an accountant</td></tr><tr><td><strong>C. UK Ltd + Stripe UK</strong></td><td>Remote incorporation (Companies House) + Wise/Tide account</td><td>Annual filings; tax-residency planning (management &amp; control)</td><td>Full Stripe + Connect; familiar jurisdiction</td><td>UK reporting; needs professional tax advice</td></tr><tr><td><strong>D. Estonia e-Residency + Stripe</strong></td><td>Fully remote</td><td>Annual reports</td><td>Remote-friendly, EU entity</td><td>Stripe availability/verification for e-Resident companies must be confirmed; EU VAT registration triggers at EU sales thresholds</td></tr><tr><td><strong>E. Merchant-of-Record</strong> (Paddle / Lemon Squeezy)</td><td>Minimal — they are the merchant</td><td>~5% + fixed per sale</td><td>They handle global card compliance + tax</td><td>Not marketplace-native (no host splits); verify payout support to Mauritius; fees highest</td></tr><tr><td><strong>F. MVP manual settlement</strong> (any single gateway, or even manual invoices for early hosts)</td><td>Days</td><td>None</td><td><strong>Zero dependency</strong> — validate demand first; hosts paid by bank transfer / Wise / Payoneer with an in-app settlement ledger</td><td>Doesn't scale past a handful of hosts</td></tr></tbody></table>
+<h2>2. Recommended phased approach</h2>
+<p><strong>Phase 1 — validate (now).</strong> Keep the existing Stripe <strong>test-mode</strong> integration (it already works in the code) and/or run Option F: take payments through whatever single rail you can open fastest (even manual invoices for a handful of host partnerships), settle hosts manually. Goal: prove demand conversion before paying for structures.</p>
+<p><strong>Phase 2 — first real revenues (Option A).</strong> Register the Mauritius entity if not already done, open a MCB/SBM/ABC e-commerce merchant account + <strong>DPO Group</strong> as gateway (DPO is Mauritius-headquartered, pan-African, supports international Visa/Mastercard/Amex — exactly what tourists carry). Integrate DPO behind the provider interface (below). Host payouts stay manual/local with the settlement ledger.</p>
+<p><strong>Phase 3 — scale &amp; automation (Option B, C or D).</strong> Once volume justifies it, register in a Stripe country (Atlas/US, UK, or e-Residency/Estonia) and switch payments to <strong>Stripe Connect</strong> — host onboarding, KYC, split payments and payouts become automated, and the platform take-rate flows to the platform account automatically. <strong>The Stripe code in this repo is Connect-ready already</strong> (<code>StripeService.createSplitPayment</code> is stubbed and bookings already create PaymentIntents), so the migration cost is low.</p>
+<h2>3. Architecture: keep payments swappable</h2>
+<p>The booking flow currently creates a Stripe PaymentIntent directly. To make the provider choice non-blocking, wrap it behind a small interface:</p>
+<pre><code>interface PaymentProvider {
+  createPaymentIntent(amountMinor: number, currency: string, metadata: any): Promise&lt;{ id: string; clientSecret: string }&gt;;
+  refund(paymentIntentId: string): Promise&lt;void&gt;;
+}</code></pre>
+<p><code>StripeProvider</code> implements it today; a <code>DpoProvider</code> (or MCB) implements it in Phase 2; the booking service calls the interface only. This means the business decision (entity location, gateway) never blocks development.</p>
+<h2>4. Compliance &amp; tax flags (verify locally)</h2>
+<ul><li><strong>Holding host funds</strong> can look like payment intermediation — ask the <strong>EDB fintech desk / FSC</strong> about e-commerce and settlement rules; prompt manual payouts reduce exposure in Phase 1–2.</li><li><strong>Mauritius corporate tax</strong> 15% with partial-exemption regimes for certain income; <strong>VAT 15%</strong> on local services; cross-border digital-service rules depend on where customers are — a local accountant should structure this.</li><li><strong>Tourism regulation</strong>: rental hosts may need tourism-authority licensing and insurance — make it a host-onboarding requirement (also a trust feature in-product).</li><li><strong>Tourist payments</strong>: international card acquiring (DPO/local banks) covers Visa/Mastercard/Amex — the tourist segment is not blocked by any of the founder-location constraints.</li></ul>
+<h2>5. Currency note</h2>
+<p>Pricing is currently stored as plain numbers and displayed as USD. For a Mauritius launch, plan a <code>currency</code> column + display format (MUR for locals, USD/EUR for tourists) — a small schema + UI change best done when the real gateway/currency is chosen.</p>
+<h2>6. Action checklist</h2>
+<ol><li>Keep Stripe test-mode as-is for development.</li><li>Book a call with the <strong>EDB fintech desk</strong> + a Mauritius accountant (entity + settlement + tax questions).</li><li>Talk to <strong>DPO Group</strong> and <strong>MCB/SBM/ABC</strong> about e-commerce merchant accounts (fees, multi-currency, settlement time) — compare against the Stripe-country options' total cost.</li><li>Decide entity location when the decision costs less than the revenue it unlocks — don't pre-pay for Phase 3 structures before validation.</li></ol>
+</body></html>

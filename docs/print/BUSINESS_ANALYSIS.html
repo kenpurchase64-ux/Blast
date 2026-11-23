@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Business Analysis — AdventureShare</title><style>
+  body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #1a1a1a;
+         max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.9em; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
+  h2 { font-size: 1.35em; margin-top: 1.6em; page-break-after: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #f5f5f5; border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #bbb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #efefef; }
+  tr { page-break-inside: avoid; }
+  a { color: #1a5276; text-decoration: none; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+  @page { margin: 18mm; }
+  @media print { body { max-width: none; padding: 0; } }
+</style></head>
+<body>
+<h1>Business Analysis — AdventureShare</h1>
+<p><em>Working document for founder decision-making. Figures are indicative and should be validated with current local sources and professional advice.</em></p>
+<h2>1. The opportunity</h2>
+<p>Mauritius welcomes ~1.3M+ tourists annually (recovering to and beyond pre-pandemic levels), dominated by high-willingness-to-pay European source markets (France, Réunion, UK, Germany, Switzerland) plus South Africa. The island is a world-class water-sports destination — Le Morne is a global kitesurfing mecca — and offers kayaking, SUP, diving, fishing, hiking and boat trips.</p>
+<p>Gear rental today is <strong>fragmented, informal and offline</strong>: beach operators, hotel water-sport desks, and small local shops rely on walk-ins and cash. There is no dominant online platform for adventure-gear rental in Mauritius (boat marketplaces like GetMyBoat don't cover personal gear; general classifieds don't handle availability, delivery or trust).</p>
+<h2>2. Target users</h2>
+<table><thead><tr><th>Segment</th><th>Needs</th><th>Willingness to pay</th></tr></thead><tbody><tr><td>Tourists (primary)</td><td>Book before flying or on-island; delivery to hotel; quality assurance; short 1–3 day rentals</td><td>High — vacation spending mindset, card-paying</td></tr><tr><td>Local residents (secondary)</td><td>Weekend/occasional rentals; lower prices; pickup or delivery</td><td>Medium — price-sensitive</td></tr><tr><td>Hosts / suppliers</td><td>Fill idle inventory; reach tourists; no website needed</td><td>Platform takes commission only</td></tr></tbody></table>
+<p>Supplier personas: beach operators, guesthouses/apartments with idle gear, water-sports schools, independent guides, manufacturers/wholesalers with stock overhang.</p>
+<h2>3. Competitive landscape</h2>
+<ul><li><strong>Direct competitors</strong>: none digitised at platform level in Mauritius.</li><li><strong>Adjacent</strong>: GetMyBoat / Boatsetter (boats only), local classifieds (no availability calendar, no trust layer), hotel concierge desks (limited inventory, hotel margins).</li><li><strong>Moat to build</strong>: verified supply density in one beach region first (quality over quantity), plus delivery logistics and deposit/insurance handling that informal operators can't replicate.</li></ul>
+<h2>4. Value proposition</h2>
+<ol><li><strong>Pre-book before you fly</strong> — certainty on arrival.</li><li><strong>Delivery to hotel/villa</strong> — the single strongest differentiator.</li><li><strong>Verified gear + condition transparency</strong> (the condition/listing-type model already in the app).</li><li><strong>Multi-day pricing</strong> (hour/day/week/month tiers already implemented).</li></ol>
+<h2>5. Business model &amp; unit economics (sketch)</h2>
+<ul><li><strong>Take rate</strong>: 15–20% platform commission on rental value.</li><li><strong>Illustrative basket</strong>: 3-day kayak rental at $30/day ≈ $90 → $13–18 platform revenue per booking.</li><li><strong>Delivery/logistics fee</strong> is already priced in-app (standard $10, premium $30, utility $50, heavy-haul $100 tiers) — can carry a margin on top of courier cost.</li><li><strong>Host side</strong>: incremental occupancy on idle gear — the "airbnb for gear" story; beach operators gain tourist demand they currently miss.</li></ul>
+<h2>6. Seasonality</h2>
+<ul><li><strong>Kitesurf/wind season</strong>: roughly June–August (Le Morne peaks).</li><li><strong>General beach/SUP season</strong>: Southern-hemisphere summer Nov–Apr, which coincides with European winter holiday booking waves.</li><li>Marketing calendar should target European winter (Nov–Feb) pre-arrival bookings; plan supply ramp before each wave.</li></ul>
+<h2>7. Go-to-market (validation-first)</h2>
+<ol><li>Interview 10–20 beach operators/suppliers in ONE region (Le Morne / Flic-en-Flac / Grand Baie) — confirm inventory + commission appetite.</li><li>Seed 50–100 <strong>high-quality listings</strong> in that region (photos, prices).</li><li>Concierge MVP: handle delivery + disputes manually; measure search→ booking→completion conversion.</li><li>Paid acquisition only after organic/conversion signals (target: pre-arrival Google/Instagram searches "kayak rental Mauritius").</li></ol>
+<h2>8. Growth path</h2>
+<p>Mauritius → Réunion (French-speaking, near-identical market) → Seychelles → Indian Ocean resorts → coastal mainland Africa. Same codebase; only supply and payment rails change (see PAYMENTS_STRATEGY.md).</p>
+<h2>9. Risks &amp; mitigations</h2>
+<table><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody><tr><td>Informal competition (price)</td><td>Win on trust, delivery, pre-booking certainty</td></tr><tr><td>Gear damage / disputes</td><td>Deposit handling + condition documentation (schema already supports condition states)</td></tr><tr><td>Liability / regulation</td><td>Require hosts to hold valid tourism-authority licenses/insurance; get local advice (EDB)</td></tr><tr><td>Logistics on an island</td><td>Start with 1–2 beach corridors; partner couriers</td></tr><tr><td>Seasonality cashflow</td><td>Pre-arrival bookings smooth demand; diversify with locals</td></tr><tr><td>Payment rails (founder in Mauritius)</td><td>See PAYMENTS_STRATEGY.md — single merchant account where the entity lives</td></tr></tbody></table>
+<h2>10. KPIs</h2>
+<p>Supply: listings count &amp; quality score · Demand: search→booking conversion, booking completion rate · Money: GMV, take-rate revenue, delivery margin · Quality: dispute rate, NPS, repeat-booking rate.</p>
+<h2>11. Payments &amp; banking</h2>
+<p>See <strong><a href="PAYMENTS_STRATEGY.md">PAYMENTS_STRATEGY.md</a></strong> — including the single-merchant-account insight and the Mauritius-specific options.</p>
+</body></html>
