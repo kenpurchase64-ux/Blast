@@ -43,6 +43,9 @@ const MarketplaceScreen = ({ navigation }: any) => {
           <Text style={styles.title}>Explore Gear</Text>
           {total > 0 && <Text style={styles.countText}>{total} items available</Text>}
         </View>
+        <TouchableOpacity style={styles.myBookingsButton} onPress={() => navigation.navigate('MyBookings')}>
+          <Text style={styles.myBookingsText}>My Bookings</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Filter Bar */}
@@ -107,11 +110,17 @@ const MarketplaceScreen = ({ navigation }: any) => {
             onPress={() => navigation.navigate('GearDetail', { gear: item })}
           >
             <View style={styles.imageContainer}>
-              <Image 
-                source={{ uri: item.image_url || 'https://via.placeholder.com/150' }}
-                style={styles.image}
-                resizeMode="cover"
-              />
+              {item.image_url ? (
+                <Image
+                  source={{ uri: item.image_url }}
+                  style={styles.image}
+                  resizeMode="cover"
+                />
+              ) : (
+                <View style={[styles.image, styles.imagePlaceholder]}>
+                  <Text style={styles.imagePlaceholderEmoji}>🛶</Text>
+                </View>
+              )}
               {item.is_campaign_item && (
                 <View style={styles.campaignBadge}>
                   <Text style={styles.campaignBadgeText}>CAMPAIGN</Text>
@@ -155,6 +164,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#666',
     marginTop: 2,
+  },
+  myBookingsButton: {
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+  },
+  myBookingsText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 13,
   },
   title: {
     fontSize: 32,
@@ -257,6 +277,14 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: '100%',
+  },
+  imagePlaceholder: {
+    backgroundColor: '#EEF3F8',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  imagePlaceholderEmoji: {
+    fontSize: 40,
   },
   campaignBadge: {
     position: 'absolute',

@@ -20,7 +20,11 @@ export class StorageService {
         upsert: true,
       });
 
-    if (error) throw new InternalServerErrorException(error.message);
+    if (error) {
+      // Log the storage error so upload failures are visible in server logs.
+      console.error('[storage] upload failed:', error);
+      throw new InternalServerErrorException(error.message);
+    }
 
     // Return the public URL for the uploaded file
     return this.getSupabase()

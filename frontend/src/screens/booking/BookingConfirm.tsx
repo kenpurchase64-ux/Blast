@@ -49,8 +49,8 @@ const BookingConfirm = ({ route, navigation }: any) => {
         </View>
         <Text style={styles.title}>Booking Confirmed!</Text>
         <Text style={styles.info}>Your adventure is ready. We've notified the owner and the logistics team.</Text>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Marketplace')}>
-          <Text style={styles.buttonText}>Back to Marketplace</Text>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('MyBookings')}>
+          <Text style={styles.buttonText}>View My Bookings</Text>
         </TouchableOpacity>
       </View>
     );

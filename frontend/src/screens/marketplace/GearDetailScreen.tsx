@@ -65,11 +65,17 @@ const GearDetailScreen = ({ route, navigation }: any) => {
     <SafeAreaView style={styles.container}>
       {/* Hero Image Section */}
       <View style={styles.heroContainer}>
-        <Image 
-          source={{ uri: gear.image_url || 'https://via.placeholder.com/400x300' }}
-          style={styles.heroImage}
-          resizeMode="cover"
-        />
+        {gear.image_url ? (
+          <Image
+            source={{ uri: gear.image_url }}
+            style={styles.heroImage}
+            resizeMode="cover"
+          />
+        ) : (
+          <View style={[styles.heroImage, styles.heroPlaceholder]}>
+            <Text style={styles.heroPlaceholderEmoji}>🛶</Text>
+          </View>
+        )}
         <View style={styles.backButtonContainer}>
           <TouchableOpacity style={styles.backButton} onPress={handleBack}>
             <LucideChevronLeft color="#fff" size={24} />
@@ -215,6 +221,14 @@ const styles = StyleSheet.create({
   heroImage: {
     width: '100%',
     height: '100%',
+  },
+  heroPlaceholder: {
+    backgroundColor: '#EEF3F8',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  heroPlaceholderEmoji: {
+    fontSize: 72,
   },
   backButtonContainer: {
     position: 'absolute',

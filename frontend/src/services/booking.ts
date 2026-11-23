@@ -48,5 +48,18 @@ export const bookingService = {
   async getGearById(id: string) {
     return apiFetch(`/gear/${id}`);
   },
+
+  /** Bookings belonging to the signed-in renter (JWT required). */
+  async getMyBookings() {
+    return apiFetch('/booking/mine');
+  },
+
+  /** Cancels a booking the signed-in renter owns (JWT required). */
+  async cancelBooking(id: string) {
+    return apiFetch(`/booking/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: 'cancelled' }),
+    });
+  },
 };
 

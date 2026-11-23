@@ -6,11 +6,13 @@ import GearDetailScreen from '../screens/marketplace/GearDetailScreen';
 import SearchScreen from '../screens/booking/SearchScreen';
 import SelectionScreen from '../screens/booking/SelectionScreen';
 import BookingConfirm from '../screens/booking/BookingConfirm';
+import MyBookingsScreen from '../screens/booking/MyBookingsScreen';
 import LogisticsMarketplace from '../screens/logistics/LogisticsMarketplace';
 import TrackingScreen from '../screens/logistics/TrackingScreen';
 import ManufacturerPortal from '../screens/manufacturer/ManufacturerPortal';
 import CampaignListScreen from '../screens/manufacturer/campaigns/CampaignListScreen';
 import CampaignDetailScreen from '../screens/manufacturer/campaigns/CampaignDetailScreen';
+import AddGearScreen from '../screens/manufacturer/AddGearScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 
@@ -52,6 +54,11 @@ const AppNavigator = () => {
           options={{ title: 'Confirm Booking' }}
         />
         <Stack.Screen 
+          name="MyBookings" 
+          component={MyBookingsScreen} 
+          options={{ title: 'My Bookings' }}
+        />
+        <Stack.Screen 
           name="Search" 
           component={SearchScreen} 
           options={{ title: 'Find Adventure Gear' }}
@@ -70,6 +77,11 @@ const AppNavigator = () => {
           name="ManufacturerPortal" 
           component={ManufacturerPortal} 
           options={{ title: 'Manufacturer Portal' }}
+        />
+        <Stack.Screen 
+          name="AddGear" 
+          component={AddGearScreen} 
+          options={{ title: 'Add Gear' }}
         />
         <Stack.Screen 
           name="CampaignList" 

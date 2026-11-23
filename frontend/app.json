@@ -11,7 +11,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.adventureshare.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "AdventureShare uses your location to find gear and deliveries near you."
+        "NSLocationWhenInUseUsageDescription": "AdventureShare uses your location to find gear and deliveries near you.",
+        "NSPhotoLibraryUsageDescription": "AdventureShare needs photo library access so manufacturers can add photos of their gear.",
+        "NSCameraUsageDescription": "AdventureShare needs camera access so manufacturers can photograph their gear."
       }
     },
     "android": {

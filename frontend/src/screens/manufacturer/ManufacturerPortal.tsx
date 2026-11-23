@@ -4,6 +4,7 @@ import FleetOverview from './FleetOverview';
 import CampaignsScreen from './CampaignsScreen';
 import LogisticsScreen from './LogisticsScreen';
 import InventoryBulkUpload from './InventoryBulkUpload';
+import AddGearScreen from './AddGearScreen';
 
 const ManufacturerPortal = () => {
   const [currentScreen, setCurrentScreen] = useState('Overview');
@@ -12,14 +13,14 @@ const ManufacturerPortal = () => {
     switch (currentScreen) {
       case 'Overview':
         return <FleetOverview />;
+      case 'Add Gear':
+        return <AddGearScreen />;
       case 'Inventory':
         return <InventoryBulkUpload />;
       case 'Campaigns':
         return <CampaignsScreen />;
       case 'Logistics':
         return <LogisticsScreen />;
-      case 'Bulk Upload':
-        return <InventoryBulkUpload />;
       default:
         return <FleetOverview />;
     }
@@ -32,7 +33,7 @@ const ManufacturerPortal = () => {
       </View>
       
       <View style={styles.tabBar}>
-        {['Overview', 'Inventory', 'Campaigns', 'Logistics', 'Bulk Upload'].map((tab) => (
+        {['Overview', 'Add Gear', 'Inventory', 'Campaigns', 'Logistics'].map((tab) => (
           <TouchableOpacity
             key={tab}
             style={[styles.tab, currentScreen === tab && styles.activeTab]}

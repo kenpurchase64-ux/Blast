@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+﻿import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
 
@@ -18,6 +18,7 @@ export class SupabaseService {
     if (!supabaseUrl || !supabaseAnonKey) {
       throw new Error('Supabase URL and Anon Key are not defined in the environment variables.');
     }
+
 
     this.supabase = createClient(supabaseUrl, serviceRoleKey || supabaseAnonKey, {
       auth: { autoRefreshToken: false, persistSession: false },

@@ -62,6 +62,18 @@ export class BookingService {
     return { success: true };
   }
 
+  /** Bookings belonging to one renter, with gear details for the card UI. */
+  async getMyBookings(userId: string) {
+    const { data, error } = await this.supabase
+      .from('bookings')
+      .select('*, gear(name, image_url, location_name, category)')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    return data;
+  }
+
   async createBooking(bookingData: any) {
     const { gear_id, user_id, start_date, end_date, logistics_type, campaign_id, listing_type } = bookingData;
 
