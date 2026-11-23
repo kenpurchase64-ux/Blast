@@ -84,6 +84,14 @@ Mauritius → Réunion (French-speaking, near-identical market) → Seychelles �
 Indian Ocean resorts → coastal mainland Africa. Same codebase; only supply
 and payment rails change (see PAYMENTS_STRATEGY.md).
 
+**Stripe-market expansion (family advantage).** The founder also has family
+in the UK and Australia, which materially lowers the entry cost of those two
+markets: the UK is the cheapest Stripe entity to register (£ Ltd) with local
+help for supplier scouting and market validation, and Australia's
+resident-director rule — the usual blocker — can be satisfied by an
+Australia-resident family director. See BUSINESS_ANALYSIS_USA_UK_AU.md §5
+for the updated sequencing.
+
 ## 9. Risks & mitigations
 
 | Risk | Mitigation |

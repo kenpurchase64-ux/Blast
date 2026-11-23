@@ -22,7 +22,7 @@ needs* — payments stop being the blocker.
 | | USA | UK | Australia |
 |---|---|---|---|
 | Entity | LLC or C-corp (Stripe Atlas ≈ US$500 turnkey, incl. EIN + bank setup) | Ltd (Companies House ≈ £50 online + registered-office service) | Pty Ltd (ASIC; registration fee + annual review) |
-| Resident-director requirement | **None** | **None** | **Yes — at least one director ordinarily resident in Australia** |
+| Resident-director requirement | **None** | **None** | **Yes — but satisfiable here: the founder has a daughter ordinarily resident in Australia who could serve as director (real duties — get advice)** |
 | Banking for the entity | Mercury/Atlas partners | Wise/Tide/Starling (works for non-resident directors) | Local bank — typically needs the resident director |
 | Stripe pricing (indicative) | 2.9% + US$0.30 domestic cards | 1.4% + £0.20 UK/EU cards (2.9% + £0.20 non-EU) | 1.75% + A$0.30 domestic cards (2.9% + A$0.30 international) |
 | Connect marketplace tooling | Full | Full | Full |
@@ -57,9 +57,12 @@ needs* — payments stop being the blocker.
 5. **Data**: UK GDPR/ICO registration if handling host/consumer data.
 
 ### Australia
-1. **Entity constraint first**: Pty Ltd needs a director ordinarily resident
-   in Australia. Options: local co-founder, nominee/partner arrangement (get
-   advice), or defer AU until you have one.
+1. **Entity constraint, mostly solved**: Pty Ltd needs a director ordinarily
+   resident in Australia. The founder's daughter is resident there, so
+   appointing her as the local director is the natural route — she takes on
+   genuine ASIC duties and personal legal responsibility, so this should be
+   her decision and she should get advice (a paid nominee/partner
+   arrangement is the fallback).
 2. **Stripe AU**: Connect + Stripe Tax; GST registration at A$75k turnover;
    **GST 10%** applies to rental services (platform/EDP rules may shift
    collection to you — verify with an accountant).
@@ -90,9 +93,9 @@ in 100+ other countries — one entity, many markets.
 
 | If your priority is… | Choose |
 |---|---|
-| Largest market + fastest turnkey entity | **USA (Atlas + Connect)** |
-| Cheapest, fastest entity to stand up | **UK Ltd** |
-| AU demand specifically | **Australia with a local director/partner** |
+| Cheapest entity + trusted local support | **UK Ltd (family on the ground)** |
+| AU demand + proven P2P market | **Australia — resident-director requirement can be met by the founder's daughter (get advice on duties)** |
+| Largest market + fastest turnkey entity | **USA (Atlas + Connect)** — most expensive to run with no local presence |
 | Minimal cost while validating | Stay on Mauritius manual settlement; expand when revenue justifies |
 
 ## 5. Action checklist

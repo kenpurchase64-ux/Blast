@@ -50,6 +50,10 @@ and payouts become automated, and the platform take-rate flows to the
 platform account automatically. **The Stripe code in this repo is
 Connect-ready already** (`StripeService.createSplitPayment` is stubbed and
 bookings already create PaymentIntents), so the migration cost is low.
+Among the Stripe countries, the **UK is the natural first pick** (cheapest
+entity to register + the founder has family there for local support), and
+**Australia is now viable** — the resident-director rule can be met by the
+founder's daughter who lives there (see PAYMENTS_STRATEGY_USA_UK_AU.md).
 
 ## 3. Architecture: keep payments swappable
 

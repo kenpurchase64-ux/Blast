@@ -19,7 +19,7 @@ multi-country host payouts** from a single platform entity.
 | Inbound tourists/yr | ~66–80M | ~38M | ~7–9M |
 | Cross-vertical gear-rental platform | Fragmented verticals — no dominant player | Fragmented local shops | Fragmented; Camplify (vans) proves the model |
 | Seasonality | Regional rotation — year-round demand | Summer + ski + festival seasons | Southern-hemisphere flip (summer Dec–Feb) |
-| Entity difficulty for a Mauritius founder | Low (Stripe Atlas) | **Lowest** (£ Ltd, no resident-director rule) | **High — resident-director rule** (see payments doc) |
+| Entity difficulty for a Mauritius founder | Low (Stripe Atlas) | **Lowest** (£ Ltd, no resident-director rule) | **Medium — resident-director rule, but family on the ground can satisfy it** (see §5 and the payments doc) |
 
 ## 2. USA
 
@@ -89,8 +89,12 @@ density) or Sydney Harbour (kayak/SUP). Note distances: outside metros,
 
 **Watch-outs.**
 - **Resident-director rule**: an Australian Pty Ltd needs at least one
-  director *ordinarily resident in Australia* — a solo Mauritius founder
-  needs a local co-founder/director or partner entity (see payments doc).
+  director *ordinarily resident in Australia*. A solo Mauritius founder
+  would normally need a local co-founder or partner entity — **but the
+  founder has a daughter resident in Australia, who could serve as the
+  local director** (subject to her willingness: directorship carries real
+  ASIC duties and personal responsibility — get advice before appointing;
+  see payments doc).
 - **ACL consumer guarantees** apply to rental services; state PFD/licensing
   rules; **GST 10%** (registration at A$75k turnover; platform GST rules);
   sharing-economy reporting to the ATO is phasing in.
@@ -98,10 +102,25 @@ density) or Sydney Harbour (kayak/SUP). Note distances: outside metros,
 ## 5. Sequencing recommendation
 
 1. **Mauritius first** (home advantage, lowest CAC, existing supply).
-2. Then **US via Stripe Atlas + Connect** — largest market, turnkey entity,
-   and Connect can pay hosts in Mauritius and other countries cross-border.
-3. **UK** when EU/UK supply partners exist (cheapest entity to add later).
-4. **Australia** last or with a local partner (entity constraint).
+2. **UK second** — cheapest entity to stand up (£ Ltd) **plus family on the
+   ground** for supplier scouting, market-validation visits and host
+   hand-holding; UK is also Stripe's cheapest pricing tier (1.4% + 20p on
+   UK/EU cards).
+3. **Australia third** — previously ranked last purely because of the
+   resident-director rule; **the founder's daughter in Australia can
+   satisfy that requirement** (with her consent — real duties), and
+   Camplify already proves P2P rental demand. Southern-hemisphere season
+   (summer Dec–Feb) nicely complements European demand.
+4. **USA last** — largest market, but the most expensive to run without any
+   local presence (Atlas ≈ US$500 + US tax filings) and no family support;
+   enter when revenue justifies it.
+
+**The family network changes the calculus.** The biggest hidden cost of
+early international expansion is trusted local presence — supplier
+onboarding, market visits, operational troubleshooting. The UK and
+Australia now have that for free. (Directorships or operational roles the
+daughters take on should be formalised properly — they carry real legal
+duties, and it should be their decision.)
 
 Connect from a US/UK platform entity can pay hosts in **100+ countries** —
 meaning one entity serves many source markets, and your Mauritius hosts keep
