@@ -35,3 +35,6 @@ backend/.env
 frontend/.env
 *.txt.tmp
 _*.txt
+
+# expo web export output
+frontend/dist/

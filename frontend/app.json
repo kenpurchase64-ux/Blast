@@ -6,6 +6,9 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#ffffff",
+    "web": {
+      "output": "static"
+    },
     "platforms": [
       "ios",
       "android",
@@ -31,6 +34,9 @@
       "eas": {
         "projectId": ""
       }
-    }
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

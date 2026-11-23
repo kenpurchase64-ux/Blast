@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Linking } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
+import { PRIVACY_URL } from '../../config/site';
 
 const ROLES = [
   { value: 'renter', label: 'Renter' },
@@ -86,6 +87,14 @@ const RegisterScreen = ({ navigation }: any) => {
         <TouchableOpacity style={styles.secondaryButton} onPress={() => navigation.navigate('Login')}>
           <Text style={styles.secondaryButtonText}>Already have an account? Sign in</Text>
         </TouchableOpacity>
+
+        <Text style={styles.legalText}>
+          By creating an account you agree to our{' '}
+          <Text style={styles.legalLink} onPress={() => Linking.openURL(PRIVACY_URL)}>
+            Privacy Policy
+          </Text>
+          .
+        </Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -180,6 +189,17 @@ const styles = StyleSheet.create({
     color: '#2196F3',
     fontWeight: '600',
     fontSize: 15,
+  },
+  legalText: {
+    fontSize: 13,
+    color: '#888',
+    textAlign: 'center',
+    lineHeight: 20,
+    marginTop: 6,
+  },
+  legalLink: {
+    color: '#2196F3',
+    fontWeight: '600',
   },
 });
 
