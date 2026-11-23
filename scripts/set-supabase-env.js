@@ -42,11 +42,11 @@ if (!url || !anon) {
   process.exit(1);
 }
 
-// Guard against accidentally re-pointing at the paused/wrong project.
+// Guard against accidentally re-pointing at the deleted/wrong project.
 const KNOWN_BAD_REF = 'lopgolvewlpykwpeutxu';
 if (url.includes(KNOWN_BAD_REF)) {
   console.error(
-    `❌ "${KNOWN_BAD_REF}" is the PAUSED (wrong) project. Use the kept project's URL instead.`,
+    `❌ "${KNOWN_BAD_REF}" is the DELETED (wrong) project. Use the kept project's URL instead.`,
   );
   process.exit(1);
 }

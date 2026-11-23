@@ -166,14 +166,10 @@ node scripts/check-secrets.js   # exit 1 if any secret is hardcoded in source
 ## Current status / known limitations
 
 - **Supabase project**: two projects were accidentally created; the wrong one
-  (`lopgolvewlpykwpeutxu`) is **paused and nothing needs to be recovered from
-  it** — the kept project is canonical. Point the app at the kept project with
-  `node scripts/set-supabase-env.js --url <url> --anon <key> --service <key>`
-  (the script refuses the paused ref), run
-  `backend/migrations/20261122_initial_schema.sql` in that project's SQL
-  Editor (safe with existing data), then `GET /health` should report
-  `"database": "up"`. The paused project can be deleted once the switch is
-  verified.
+  (`lopgolvewlpykwpeutxu`) has been **deleted** — the kept project
+  (`fffoikntlpjnzdnxbrvc`) is canonical and contains all live data. The
+  `set-supabase-env.js` / `apply-schema.js` scripts still refuse the deleted
+  ref as a tripwire.
 - The full database schema now lives in
   `backend/migrations/20261122_initial_schema.sql` (+ demo data in
   `20261122_seed_demo_data.sql`) — run both in the Supabase SQL Editor.

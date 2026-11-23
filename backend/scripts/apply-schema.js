@@ -90,7 +90,7 @@ if (password && /YOUR-/i.test(password)) {
   fail('The --password value looks like a placeholder. Use your real database password (Dashboard -> Project Settings -> Database).');
 }
 if (refArg.includes(KNOWN_BAD_REF) || uri.includes(KNOWN_BAD_REF) || hostArg.includes(KNOWN_BAD_REF)) {
-  fail(`That points at the PAUSED (wrong) project "${KNOWN_BAD_REF}". Use the kept project's details instead.`);
+  fail(`That points at the DELETED (wrong) project "${KNOWN_BAD_REF}". Use the kept project's details instead.`);
 }
 
 // ---- build the final connection URI ----
