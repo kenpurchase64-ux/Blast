@@ -142,6 +142,14 @@ before every local commit:
 git config core.hooksPath .githooks
 ```
 
+## Documentation
+
+- **[docs/BUSINESS_ANALYSIS.md](docs/BUSINESS_ANALYSIS.md)** — market, users,
+  competition, unit economics, seasonality, go-to-market, risks & KPIs
+- **[docs/PAYMENTS_STRATEGY.md](docs/PAYMENTS_STRATEGY.md)** — banking and
+  payment-provider strategy for a Mauritius-based founder, including the
+  single-merchant-account insight and phased gateway plan
+
 ## Security rules
 
 Secrets must **never** be hardcoded into source files — especially frontend files:
