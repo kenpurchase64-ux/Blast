@@ -1,20 +1,12 @@
-import { initStripe } from '@stripe/stripe-react-native';
-
-// In a production app, these would be environment variables
-const publishableKey = process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY || 'pk_test_placeholder';
-
+// Stripe native module is temporarily removed from the build (see
+// useBooking.ts). This keeps the exported API stable until payments are
+// re-enabled with a working @stripe/stripe-react-native release.
 let stripeInitialized = false;
 
 export const initializeStripe = () => {
-  if (stripeInitialized) return;
-  try {
-    initStripe({
-      publishableKey,
-      merchantIdentifier: process.env.EXPO_PUBLIC_STRIPE_MERCHANT_ID || undefined,
-    });
-    stripeInitialized = true;
-  } catch (err) {
-    console.warn('Stripe initialization failed:', err);
-  }
+  // No-op until the Stripe native module is re-added.
+  stripeInitialized = true;
 };
+
+export const isStripeInitialized = () => stripeInitialized;
 

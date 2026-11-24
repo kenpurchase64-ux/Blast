@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { confirmPayment } from '@stripe/stripe-react-native';
 import { API_BASE_URL, getAuthHeaders } from '../config/api';
 
 export const useBooking = () => {
@@ -26,20 +25,12 @@ export const useBooking = () => {
         throw new Error(booking?.message || booking?.error || 'Failed to create booking');
       }
 
-      // 2. Confirm payment with Stripe using the client secret from the backend
+      // 2. Card payment confirmation — requires the Stripe native module,
+      // which is temporarily removed from the build (Stripe shipped an
+      // Android release pointing at an unpublished Google artifact).
+      // Re-add @stripe/stripe-react-native when payments go live.
       if (booking.client_secret) {
-        const { paymentIntent, error: stripeError } = await confirmPayment(
-          booking.client_secret,
-          {
-            paymentMethodType: 'Card',
-          },
-        );
-
-        if (stripeError) {
-          throw new Error(stripeError.message);
-        }
-
-        return { success: true, booking, paymentIntent };
+        throw new Error('Card payments are not enabled in this build yet.');
       }
 
       return { success: true, booking };
