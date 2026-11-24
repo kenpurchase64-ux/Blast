@@ -1,7 +1,7 @@
 {
-  "name": "adventure-share-frontend",
+  "name": "tidetrail-frontend",
   "version": "0.1.0",
-  "description": "Frontend for AdventureShare marketplace",
+  "description": "Frontend for the Tide & Trail (TideTrail) marketplace",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",

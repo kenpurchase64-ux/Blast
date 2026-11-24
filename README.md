@@ -1,4 +1,4 @@
-# AdventureShare
+# Tide & Trail (TideTrail)
 
 A marketplace for renting adventure gear — with a **manufacturer portal**, **booking & pricing engine**, **campaigns/discounts**, **logistics marketplace**, and **Stripe payments**.
 

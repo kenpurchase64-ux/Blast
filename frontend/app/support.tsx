@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { Head } from 'expo-router/head';
 import SiteShell from '../src/site/SiteShell';
@@ -7,7 +7,7 @@ import { SUPPORT_EMAIL } from '../src/config/site';
 const FAQS = [
   {
     q: 'How do I book gear?',
-    a: 'Open the AdventureShare app, browse or search the marketplace, pick your dates and confirm the booking. Prices are computed for you — hourly, daily, weekly or monthly, delivery included where you choose it.',
+    a: 'Open the TideTrail app, browse or search the marketplace, pick your dates and confirm the booking. Prices are computed for you â€” hourly, daily, weekly or monthly, delivery included where you choose it.',
   },
   {
     q: 'Can I cancel a booking?',
@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: 'How does delivery work?',
-    a: 'Choose delivery when booking and the fee is shown before you pay — standard, premium, utility and heavy-haul tiers are available depending on the gear. You can also pick the gear up from the host.',
+    a: 'Choose delivery when booking and the fee is shown before you pay â€” standard, premium, utility and heavy-haul tiers are available depending on the gear. You can also pick the gear up from the host.',
   },
   {
     q: 'How do payments work?',
@@ -34,7 +34,7 @@ const FAQS = [
 const Support = () => (
   <SiteShell>
     <Head>
-      <title>AdventureShare — Support</title>
+      <title>Tide &amp; Trail â€” Support</title>
     </Head>
 
     <Text style={styles.h1}>Support</Text>
@@ -68,3 +68,4 @@ const styles = StyleSheet.create({
 });
 
 export default Support;
+

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "AdventureShare",
-    "slug": "adventure-share",
+    "name": "TideTrail",
+    "slug": "tidetrail",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -16,15 +16,15 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.adventureshare.app",
+      "bundleIdentifier": "com.tidetrail.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "AdventureShare uses your location to find gear and deliveries near you.",
-        "NSPhotoLibraryUsageDescription": "AdventureShare needs photo library access so manufacturers can add photos of their gear.",
-        "NSCameraUsageDescription": "AdventureShare needs camera access so manufacturers can photograph their gear."
+        "NSLocationWhenInUseUsageDescription": "Tide & Trail uses your location to find gear and deliveries near you.",
+        "NSPhotoLibraryUsageDescription": "Tide & Trail needs photo library access so manufacturers can add photos of their gear.",
+        "NSCameraUsageDescription": "Tide & Trail needs camera access so manufacturers can photograph their gear."
       }
     },
     "android": {
-      "package": "com.adventureshare.app",
+      "package": "com.tidetrail.app",
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",

@@ -17,7 +17,7 @@ interface AuthContextValue {
   logout: () => Promise<void>;
 }
 
-const STORAGE_KEY = '@adventureshare/auth';
+const STORAGE_KEY = '@tidetrail/auth';
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 

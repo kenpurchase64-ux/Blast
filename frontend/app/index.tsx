@@ -14,14 +14,14 @@ const FEATURES = [
 const Home = () => (
   <SiteShell>
     <Head>
-      <title>AdventureShare — Rent adventure gear from local hosts</title>
+      <title>Tide &amp; Trail — Rent adventure gear from local hosts</title>
       <meta name="description" content="Kayaks, paddleboards, boats and camping gear from local hosts. Book before you travel, get it delivered." />
     </Head>
 
     <View style={styles.hero}>
       <Text style={styles.h1}>Rent adventure gear,{'\n'}wherever you're heading</Text>
       <Text style={styles.lede}>
-        AdventureShare connects travellers and locals with hosts who have gear
+        Tide &amp; Trail connects travellers and locals with hosts who have gear
         sitting idle — kayaks, paddleboards, boats, camping equipment and more.
       </Text>
     </View>

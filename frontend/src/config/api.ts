@@ -1,5 +1,5 @@
 /**
- * Central API configuration for the AdventureShare app.
+ * Central API configuration for the TideTrail app.
  * EXPO_PUBLIC_* vars are inlined by Expo at bundle time; the localhost
  * fallback keeps local development working when no .env is present.
  */

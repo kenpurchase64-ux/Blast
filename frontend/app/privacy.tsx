@@ -16,14 +16,15 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 const Privacy = () => (
   <SiteShell>
     <Head>
-      <title>AdventureShare — Privacy Policy</title>
+      <title>Tide &amp; Trail — Privacy Policy</title>
     </Head>
 
     <Text style={styles.h1}>Privacy Policy</Text>
     <Text style={styles.lede}>Effective {EFFECTIVE_DATE}</Text>
 
     <Section title="Who we are">
-      AdventureShare is a marketplace for renting adventure gear (kayaks,
+      Tide &amp; Trail (our mobile app is called TideTrail) is a marketplace for
+      renting adventure gear (kayaks,
       paddleboards, boats, camping equipment and more) from local hosts and
       manufacturers. This policy explains what data the app and this website
       handle, and your choices. Questions? Email {SUPPORT_EMAIL}.
@@ -79,7 +80,7 @@ const Privacy = () => (
     </Section>
 
     <Section title="Children">
-      AdventureShare is not directed at children, and we do not knowingly
+      TideTrail is not directed at children, and we do not knowingly
       collect personal data from children. If you believe a child has created
       an account, contact us and we will remove it.
     </Section>

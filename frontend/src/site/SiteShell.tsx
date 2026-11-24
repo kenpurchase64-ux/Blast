@@ -12,7 +12,7 @@ const SiteShell = ({ children }: { children: React.ReactNode }) => (
     <View style={styles.nav}>
       <Link href="/" asChild>
         <TouchableOpacity>
-          <Text style={styles.brand}>AdventureShare</Text>
+          <Text style={styles.brand}>Tide &amp; Trail</Text>
         </TouchableOpacity>
       </Link>
       <View style={styles.navLinks}>
@@ -38,7 +38,7 @@ const SiteShell = ({ children }: { children: React.ReactNode }) => (
 
     <View style={styles.footer}>
       <Text style={styles.footerText}>
-        © {new Date().getFullYear()} AdventureShare ·{' '}
+        © {new Date().getFullYear()} Tide &amp; Trail ·{' '}
         <Text style={styles.footerLink} onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}>
           {SUPPORT_EMAIL}
         </Text>
