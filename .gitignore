@@ -42,3 +42,5 @@ frontend/dist/
 # agent temp files
 _*.js
 _*.txt
+frontend/android/
+frontend/ios/
