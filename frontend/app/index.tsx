@@ -5,24 +5,27 @@ import { Head } from 'expo-router/head';
 import SiteShell from '../src/site/SiteShell';
 
 const FEATURES = [
-  { icon: '🗺️', title: 'Find gear near you', body: 'Kayaks, paddleboards, boats and camping kit listed by local hosts and manufacturers.' },
-  { icon: '📅', title: 'Book your dates', body: 'Hourly, daily, weekly or monthly pricing — the app computes the total, delivery included.' },
-  { icon: '🚚', title: 'Delivery or pickup', body: 'Have gear delivered to your hotel or villa, or pick it up from the host.' },
+  { icon: '🛶', title: 'Rent gear from local hosts', body: 'Kayaks, paddleboards, bicycles, camping kit and more — listed by local hosts and manufacturers.' },
+  { icon: '⛵', title: 'Licensed boat excursions', body: 'Explore the lagoon with licensed local operators — safety and compliance handled by the crew.' },
+  { icon: '🥾', title: 'Guided trail hikes', body: 'Discover routes with local guides who know every track, waterfall and lookout.' },
+  { icon: '🎓', title: 'Specialised instruction', body: 'Level up in any adventure sport with certified local instructors.' },
+  { icon: '📅', title: 'Book your dates', body: 'Hourly, daily, weekly or monthly pricing — the app computes the total, delivery included where you choose it.' },
   { icon: '🔒', title: 'Pay securely', body: 'Card payments are processed by Stripe at checkout. We never see your card details.' },
 ];
 
 const Home = () => (
   <SiteShell>
     <Head>
-      <title>Tide &amp; Trail — Rent adventure gear from local hosts</title>
-      <meta name="description" content="Kayaks, paddleboards, boats and camping gear from local hosts. Book before you travel, get it delivered." />
+      <title>Tide &amp; Trail — Adventure gear, excursions &amp; guided experiences</title>
+      <meta name="description" content="Kayaks, paddleboards, bicycles and camping gear from local hosts — plus licensed boat excursions, guided trail hikes and adventure-sport instruction." />
     </Head>
 
     <View style={styles.hero}>
-      <Text style={styles.h1}>Rent adventure gear,{'\n'}wherever you're heading</Text>
+      <Text style={styles.h1}>Gear, excursions and expert guidance{'\n'}— all local</Text>
       <Text style={styles.lede}>
-        Tide &amp; Trail connects travellers and locals with hosts who have gear
-        sitting idle — kayaks, paddleboards, boats, camping equipment and more.
+        Tide &amp; Trail connects travellers and locals for adventure gear
+        rental, licensed boat excursions, guided trail hikes and specialised
+        instruction in every adventure sport.
       </Text>
     </View>
 
@@ -38,16 +41,16 @@ const Home = () => (
 
     <Text style={styles.h2}>How it works</Text>
     <View style={styles.steps}>
-      <Text style={styles.step}>1. Browse gear in the app and pick your dates.</Text>
+      <Text style={styles.step}>1. Browse gear, excursions, hikes and lessons in the app — pick your dates.</Text>
       <Text style={styles.step}>2. Confirm your booking and pay securely at checkout.</Text>
-      <Text style={styles.step}>3. Get it delivered — or collect it from the host.</Text>
+      <Text style={styles.step}>3. Get gear delivered, meet your guide, or collect it from the host.</Text>
     </View>
 
-    <Text style={styles.h2}>Own gear that sits idle?</Text>
+    <Text style={styles.h2}>Have gear, a boat — or skills to teach?</Text>
     <Text style={styles.paragraph}>
-      Hosts and manufacturers list their equipment in the app, set their own
-      prices and earn per booking. Discovery, booking, pricing and payments are
-      handled for you.
+      List equipment, run licensed excursions, guide hikes or teach your sport.
+      Set your own prices and earn per booking — discovery, booking, payments
+      and scheduling are handled for you.
     </Text>
 
     <View style={styles.ctaRow}>

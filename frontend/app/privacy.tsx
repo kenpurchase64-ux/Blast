@@ -24,10 +24,11 @@ const Privacy = () => (
 
     <Section title="Who we are">
       Tide &amp; Trail (our mobile app is called TideTrail) is a marketplace for
-      renting adventure gear (kayaks,
-      paddleboards, boats, camping equipment and more) from local hosts and
-      manufacturers. This policy explains what data the app and this website
-      handle, and your choices. Questions? Email {SUPPORT_EMAIL}.
+      adventure experiences — equipment rental (kayaks, paddleboards,
+      bicycles, camping gear and more), licensed boat excursions, guided trail
+      hikes and specialised instruction in adventure sports — offered by local
+      hosts, operators and guides. This policy explains what data the app and
+      this website handle, and your choices. Questions? Email {SUPPORT_EMAIL}.
     </Section>
 
     <Section title="What we collect">
@@ -37,8 +38,9 @@ const Privacy = () => (
       manufacturer or delivery partner).{'\n'}
       • Listings you create — gear details, prices, availability and any photos
       you upload.{'\n'}
-      • Bookings — the gear you book, dates, your delivery or pickup choice and
-      the fees computed for the booking.{'\n'}
+      • Bookings — the equipment, excursions, guided hikes or instruction
+      sessions you book, your dates, your delivery or pickup choice and the
+      fees computed for the booking.{'\n'}
       • Communications — if you email us for support, we receive whatever you
       send.
     </Section>

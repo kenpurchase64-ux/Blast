@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { Head } from 'expo-router/head';
 import SiteShell from '../src/site/SiteShell';
@@ -6,8 +6,16 @@ import { SUPPORT_EMAIL } from '../src/config/site';
 
 const FAQS = [
   {
-    q: 'How do I book gear?',
-    a: 'Open the TideTrail app, browse or search the marketplace, pick your dates and confirm the booking. Prices are computed for you â€” hourly, daily, weekly or monthly, delivery included where you choose it.',
+    q: 'What can I book?',
+    a: 'Adventure equipment (kayaks, paddleboards, bicycles, camping gear and more), licensed boat excursions, guided trail hikes and specialised instruction across adventure sports — all offered by local hosts, operators and guides.',
+  },
+  {
+    q: 'How do I book?',
+    a: 'Open the TideTrail app, browse or search the marketplace, pick your dates and confirm the booking. Prices are computed for you — hourly, daily, weekly or monthly, delivery included where you choose it.',
+  },
+  {
+    q: 'Are boat excursions licensed and safe?',
+    a: 'Boat excursions are offered by licensed local operators in line with local maritime licensing and safety requirements — you ride with an experienced crew rather than handling the boat yourself.',
   },
   {
     q: 'Can I cancel a booking?',
@@ -15,15 +23,15 @@ const FAQS = [
   },
   {
     q: 'How does delivery work?',
-    a: 'Choose delivery when booking and the fee is shown before you pay â€” standard, premium, utility and heavy-haul tiers are available depending on the gear. You can also pick the gear up from the host.',
+    a: 'Choose delivery when booking and the fee is shown before you pay — standard, premium, utility and heavy-haul tiers are available depending on the gear. You can also pick the gear up from the host.',
   },
   {
     q: 'How do payments work?',
     a: 'You pay by card at checkout. Payments are processed by Stripe; your card details go directly to Stripe and are never stored by us.',
   },
   {
-    q: 'How do I list my own gear?',
-    a: 'Register as a host or manufacturer, then use the Add Gear screen to list equipment with photos, prices and availability.',
+    q: 'How do I list my own gear or services?',
+    a: 'Register as a host or manufacturer, then use the Add Gear screen to list equipment, excursions, guided hikes or instruction with photos, prices and availability.',
   },
   {
     q: 'Something else?',
@@ -34,11 +42,12 @@ const FAQS = [
 const Support = () => (
   <SiteShell>
     <Head>
-      <title>Tide &amp; Trail â€” Support</title>
+      <title>Tide &amp; Trail — Support</title>
+      <meta name="description" content="Support for bookings, gear rental, excursions, guided hikes and instruction." />
     </Head>
 
     <Text style={styles.h1}>Support</Text>
-    <Text style={styles.lede}>Questions about bookings, gear or your account? We're here to help.</Text>
+    <Text style={styles.lede}>Questions about bookings, gear, excursions or your account? We're here to help.</Text>
 
     <TouchableOpacity style={styles.emailCard} onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}>
       <Text style={styles.emailLabel}>Email us</Text>
@@ -68,4 +77,3 @@ const styles = StyleSheet.create({
 });
 
 export default Support;
-
