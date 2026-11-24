@@ -29,12 +29,16 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
       ]
     },
     "extra": {
       "eas": {
-        "projectId": "d9ec1c79-e407-44ed-8729-848e243560a5"
+        "projectId": "9ce6c3b1-9825-4728-b954-a9e2890e8edd"
       },
       "router": {
         "asyncRoutes": {
@@ -50,7 +54,7 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/d9ec1c79-e407-44ed-8729-848e243560a5"
+      "url": "https://u.expo.dev/9ce6c3b1-9825-4728-b954-a9e2890e8edd"
     }
   }
 }
