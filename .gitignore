@@ -38,3 +38,7 @@ _*.txt
 
 # expo web export output
 frontend/dist/
+
+# agent temp files
+_*.js
+_*.txt

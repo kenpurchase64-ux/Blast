@@ -1,3 +1,16 @@
+diff --git a/node_modules/@stripe/stripe-react-native/android/build.gradle b/node_modules/@stripe/stripe-react-native/android/build.gradle
+index 6a2cb97..a73637e 100644
+--- a/node_modules/@stripe/stripe-react-native/android/build.gradle
++++ b/node_modules/@stripe/stripe-react-native/android/build.gradle
+@@ -148,7 +148,7 @@ repositories {
+   google()
+ }
+ 
+-def stripeVersion = getExtOrDefault("stripeVersion")
++def stripeVersion = project.properties["StripeSdk_stripeVersion"]
+ 
+ dependencies {
+   // noinspection GradleDynamicVersion
 diff --git a/node_modules/@stripe/stripe-react-native/android/gradle.properties b/node_modules/@stripe/stripe-react-native/android/gradle.properties
 index b0a00fc..8e93a6f 100644
 --- a/node_modules/@stripe/stripe-react-native/android/gradle.properties
