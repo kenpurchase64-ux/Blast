@@ -12,7 +12,8 @@ const BookingConfirm = ({ route, navigation }: any) => {
     logisticsType, 
     requiresTrailer, 
     listingType, 
-    campaignId 
+    campaignId,
+    persons 
   } = route.params;
 
   const { createBooking, loading } = useBooking();
@@ -31,6 +32,7 @@ const BookingConfirm = ({ route, navigation }: any) => {
       campaign_id: campaignId || null,
       listing_type: listingType,
       requires_trailer: requiresTrailer,
+      persons: persons || 1,
     };
 
     const result = await createBooking(bookingData);
@@ -70,6 +72,7 @@ const BookingConfirm = ({ route, navigation }: any) => {
         <Text style={styles.cardTitle}>Schedule</Text>
         <Text style={styles.info}>Start: {startDate}</Text>
         <Text style={styles.info}>End: {endDate}</Text>
+        {persons > 1 && <Text style={styles.info}>People: {persons}</Text>}
         
         <View style={styles.divider} />
         

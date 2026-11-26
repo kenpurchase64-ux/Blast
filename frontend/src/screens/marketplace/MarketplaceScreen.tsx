@@ -2,21 +2,10 @@ import React from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, TextInput, Image, Dimensions, ScrollView } from 'react-native';
 import { useMarketplaceData } from '../../hooks/useMarketplaceData';
 import { Colors } from '../../theme/colors';
+import { offeringBadge } from '../../lib/offering';
 
 const { width } = Dimensions.get('window');
 const COLUMN_WIDTH = (width - 48) / 2;
-
-const OFFERING_BADGES: { test: RegExp; label: string; color: string }[] = [
-  { test: /excursion/i, label: 'Excursion', color: '#0277BD' },
-  { test: /hike|trail/i, label: 'Guided hike', color: '#2E7D32' },
-  { test: /instruction|lesson|guide/i, label: 'Instruction', color: '#6A1B9A' },
-];
-
-const offeringBadge = (item: any) => {
-  const hay = `${item.category || ''} ${item.name || ''}`;
-  const hit = OFFERING_BADGES.find((b) => b.test.test(hay));
-  return hit ? { label: hit.label, color: hit.color } : null;
-};
 
 const MarketplaceScreen = ({ navigation }: any) => {
   const { gear, total, loading, error, filters, handleFiltersChange, setPage, refresh } = useMarketplaceData();

@@ -31,6 +31,9 @@ const AddGearScreen = ({ navigation }: any) => {
   const [pricePerDay, setPricePerDay] = useState('');
   const [photo, setPhoto] = useState<GearPhoto | null>(null);
   const [saving, setSaving] = useState(false);
+  const [duration, setDuration] = useState('');
+  const [meetingPoint, setMeetingPoint] = useState('');
+  const [included, setIncluded] = useState('');
 
   const pickPhoto = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -65,11 +68,20 @@ const AddGearScreen = ({ navigation }: any) => {
 
     setSaving(true);
     try {
+      const fullDescription = [
+        description.trim(),
+        duration.trim() && `⏱ Duration: ${duration.trim()}`,
+        meetingPoint.trim() && `📍 Meeting point: ${meetingPoint.trim()}`,
+        included.trim() && `✅ What's included: ${included.trim()}`,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
       await gearService.createGear(
         {
           name: name.trim(),
           model: model.trim(),
-          description: description.trim(),
+          description: fullDescription,
           category,
           condition,
           provider_type: 'manufacturer',
@@ -171,6 +183,15 @@ const AddGearScreen = ({ navigation }: any) => {
         placeholderTextColor="#999"
         multiline
       />
+
+      <Text style={styles.label}>Duration — great for excursions, hikes and lessons</Text>
+      <TextInput style={styles.input} value={duration} onChangeText={setDuration} placeholder="e.g. 4 hours, full day" placeholderTextColor="#999" />
+
+      <Text style={styles.label}>Meeting point</Text>
+      <TextInput style={styles.input} value={meetingPoint} onChangeText={setMeetingPoint} placeholder="e.g. Le Morne public beach" placeholderTextColor="#999" />
+
+      <Text style={styles.label}>What's included</Text>
+      <TextInput style={[styles.input, styles.textArea]} value={included} onChangeText={setIncluded} placeholder="e.g. Guide, safety gear, refreshments" placeholderTextColor="#999" multiline />
 
       <TouchableOpacity style={[styles.submitButton, saving && styles.buttonDisabled]} onPress={submit} disabled={saving}>
         {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.submitText}>List Gear</Text>}

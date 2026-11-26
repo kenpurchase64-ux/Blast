@@ -23,6 +23,7 @@ export class PricingService {
     logisticsType: string,
     campaignId?: string,
     listingType: string = 'rental',
+    persons: number = 1,
   ) {
     // 1. Fetch Gear Data
     const { data: gear, error: gearError } = await this.client
@@ -84,13 +85,17 @@ export class PricingService {
     
     let discountedSubtotal = baseSubtotal * conditionMultiplier;
 
+    // 5b. Apply group size — per-person pricing for excursions, guided hikes,
+    // instruction and other services; delivery stays per booking.
+    const personsAdjusted = discountedSubtotal * persons;
+
     // 6. Apply Campaign Discount
-    let finalSubtotal = discountedSubtotal;
+    let finalSubtotal = personsAdjusted;
     let discountAmount = 0;
     if (activeCampaign) {
       const discountPercent = activeCampaign.discount_percentage || 0;
-      discountAmount = discountedSubtotal * (discountPercent / 100);
-      finalSubtotal = discountedSubtotal - discountAmount;
+      discountAmount = personsAdjusted * (discountPercent / 100);
+      finalSubtotal = personsAdjusted - discountAmount;
     }
 
     // 7. Calculate Logistics Fee
@@ -107,11 +112,12 @@ export class PricingService {
     return {
       total: Math.round(total * 100) / 100,
       breakdown: {
-        base_subtotal: Math.round(discountedSubtotal * 100) / 100,
+        base_subtotal: Math.round(personsAdjusted * 100) / 100,
         discount_amount: Math.round(discountAmount * 100) / 100,
         delivery_fee: deliveryFee,
         campaign_applied: !!activeCampaign,
         free_hours_applied: freeWindow,
+        persons,
       },
     };
   }

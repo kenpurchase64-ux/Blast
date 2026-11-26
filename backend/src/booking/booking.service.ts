@@ -77,6 +77,12 @@ export class BookingService {
   async createBooking(bookingData: any) {
     const { gear_id, user_id, start_date, end_date, logistics_type, campaign_id, listing_type } = bookingData;
 
+    // Group size for per-person offerings (excursions, hikes, instruction);
+    // defaults to 1 for plain gear rental.
+    const personsRaw = Number(bookingData.persons);
+    const persons =
+      Number.isFinite(personsRaw) && personsRaw >= 1 ? Math.min(Math.round(personsRaw), 20) : 1;
+
     // Until the frontend auth context is wired, clients may send placeholder
     // user ids (e.g. 'dummy_user_id'). Store a real uuid or null so the
     // bookings.user_id uuid column always receives a valid value.
@@ -122,6 +128,7 @@ export class BookingService {
       logistics_type || 'standard',
       campaign_id,
       listing_type || gear.listing_type,
+      persons,
     );
 
     const totalPrice = pricingResult.total;
@@ -147,6 +154,7 @@ export class BookingService {
             condition_applied: gear.condition,
             delivery_fee_applied: deliveryFee,
             campaign_applied: !!campaign_id,
+            persons,
           }),
         },
       ])
