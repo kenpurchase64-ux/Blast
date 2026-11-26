@@ -16,7 +16,7 @@ import { useAuth } from '../../context/AuthContext';
 import { gearService, GearPhoto } from '../../services/gear';
 import { Colors } from '../../theme/colors';
 
-const CATEGORIES = ['Kayaks', 'Paddleboards', 'Other'];
+const CATEGORIES = ['Kayaks', 'Paddleboards', 'Bicycles', 'Boats & Excursions', 'Guided Hikes', 'Instruction', 'Camping', 'Other'];
 const CONDITIONS = ['new', 'used', 'well_used'];
 
 const AddGearScreen = ({ navigation }: any) => {
@@ -94,7 +94,7 @@ const AddGearScreen = ({ navigation }: any) => {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Add Gear</Text>
-      <Text style={styles.subtitle}>List equipment on the marketplace with a photo.</Text>
+      <Text style={styles.subtitle}>List equipment, excursions, guided hikes or instruction.</Text>
 
       {/* Photo picker */}
       <TouchableOpacity style={styles.photoPicker} onPress={pickPhoto}>

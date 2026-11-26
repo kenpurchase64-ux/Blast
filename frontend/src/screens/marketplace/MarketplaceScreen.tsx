@@ -1,13 +1,27 @@
 import React from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, TextInput, Image, Dimensions } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, TextInput, Image, Dimensions, ScrollView } from 'react-native';
 import { useMarketplaceData } from '../../hooks/useMarketplaceData';
 import { Colors } from '../../theme/colors';
 
 const { width } = Dimensions.get('window');
 const COLUMN_WIDTH = (width - 48) / 2;
 
+const OFFERING_BADGES: { test: RegExp; label: string; color: string }[] = [
+  { test: /excursion/i, label: 'Excursion', color: '#0277BD' },
+  { test: /hike|trail/i, label: 'Guided hike', color: '#2E7D32' },
+  { test: /instruction|lesson|guide/i, label: 'Instruction', color: '#6A1B9A' },
+];
+
+const offeringBadge = (item: any) => {
+  const hay = `${item.category || ''} ${item.name || ''}`;
+  const hit = OFFERING_BADGES.find((b) => b.test.test(hay));
+  return hit ? { label: hit.label, color: hit.color } : null;
+};
+
 const MarketplaceScreen = ({ navigation }: any) => {
   const { gear, total, loading, error, filters, handleFiltersChange, setPage, refresh } = useMarketplaceData();
+
+  const categories = ['All', ...Array.from(new Set(gear.map((g: any) => g.category).filter(Boolean)))] as string[];
 
   const handleClearFilters = () => {
     handleFiltersChange({
@@ -40,8 +54,8 @@ const MarketplaceScreen = ({ navigation }: any) => {
     <View style={styles.container}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>Explore Gear</Text>
-          {total > 0 && <Text style={styles.countText}>{total} items available</Text>}
+          <Text style={styles.title}>Explore</Text>
+          {total > 0 && <Text style={styles.countText}>{total} listings available</Text>}
         </View>
         <TouchableOpacity style={styles.myBookingsButton} onPress={() => navigation.navigate('MyBookings')}>
           <Text style={styles.myBookingsText}>My Bookings</Text>
@@ -66,26 +80,19 @@ const MarketplaceScreen = ({ navigation }: any) => {
           </TouchableOpacity>
         </View>
         
-        <View style={styles.filterRow}>
-          <TouchableOpacity 
-            style={[styles.filterButton, filters.category === 'Kayaks' && styles.filterButtonActive]}
-            onPress={() => handleFiltersChange({ category: 'Kayaks' })}
-          >
-            <Text style={filters.category === 'Kayaks' ? styles.filterButtonTextActive : styles.filterButtonText}>Kayaks</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.filterButton, filters.category === 'Paddleboards' && styles.filterButtonActive]}
-            onPress={() => handleFiltersChange({ category: 'Paddleboards' })}
-          >
-            <Text style={filters.category === 'Paddleboards' ? styles.filterButtonTextActive : styles.filterButtonText}>Paddleboards</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.filterButton, filters.category === 'Other' && styles.filterButtonActive]}
-            onPress={() => handleFiltersChange({ category: 'Other' })}
-          >
-            <Text style={filters.category === 'Other' ? styles.filterButtonTextActive : styles.filterButtonText}>Other</Text>
-          </TouchableOpacity>
-        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipsRow}>
+          {categories.map((c) => (
+            <TouchableOpacity
+              key={c}
+              style={[styles.filterButton, (c === 'All' ? filters.category === '' : filters.category === c) && styles.filterButtonActive]}
+              onPress={() => handleFiltersChange({ category: c === 'All' ? '' : c })}
+            >
+              <Text style={(c === 'All' ? filters.category === '' : filters.category === c) ? styles.filterButtonTextActive : styles.filterButtonText}>
+                {c}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
 
         <TouchableOpacity 
           style={styles.sortByButton}
@@ -126,6 +133,14 @@ const MarketplaceScreen = ({ navigation }: any) => {
                   <Text style={styles.campaignBadgeText}>CAMPAIGN</Text>
                 </View>
               )}
+              {(() => {
+                const badge = offeringBadge(item);
+                return badge ? (
+                  <View style={[styles.offeringBadge, { backgroundColor: badge.color }]}>
+                    <Text style={styles.offeringBadgeText}>{badge.label}</Text>
+                  </View>
+                ) : null;
+              })()}
             </View>
             <View style={styles.cardContent}>
               <Text style={styles.categoryText}>{item.category}</Text>
@@ -212,6 +227,24 @@ const styles = StyleSheet.create({
   },
   clearButtonText: {
     color: Colors.primary,
+    fontWeight: 'bold',
+  },
+  chipsRow: {
+    flexDirection: 'row',
+    marginBottom: 12,
+    gap: 8,
+  },
+  offeringBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  offeringBadgeText: {
+    color: '#fff',
+    fontSize: 10,
     fontWeight: 'bold',
   },
   filterRow: {

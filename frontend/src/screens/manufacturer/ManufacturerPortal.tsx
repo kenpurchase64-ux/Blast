@@ -13,7 +13,7 @@ const ManufacturerPortal = () => {
     switch (currentScreen) {
       case 'Overview':
         return <FleetOverview />;
-      case 'Add Gear':
+      case 'Add Listing':
         return <AddGearScreen />;
       case 'Inventory':
         return <InventoryBulkUpload />;
@@ -33,7 +33,7 @@ const ManufacturerPortal = () => {
       </View>
       
       <View style={styles.tabBar}>
-        {['Overview', 'Add Gear', 'Inventory', 'Campaigns', 'Logistics'].map((tab) => (
+        {['Overview', 'Add Listing', 'Inventory', 'Campaigns', 'Logistics'].map((tab) => (
           <TouchableOpacity
             key={tab}
             style={[styles.tab, currentScreen === tab && styles.activeTab]}

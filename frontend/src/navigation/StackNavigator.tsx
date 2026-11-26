@@ -81,7 +81,7 @@ const AppNavigator = () => {
         <Stack.Screen 
           name="AddGear" 
           component={AddGearScreen} 
-          options={{ title: 'Add Gear' }}
+          options={{ title: 'Add Listing' }}
         />
         <Stack.Screen 
           name="CampaignList" 
