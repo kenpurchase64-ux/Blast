@@ -22,6 +22,7 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
+        id="root"
         screenOptions={{
           headerStyle: {
             backgroundColor: '#fff',
