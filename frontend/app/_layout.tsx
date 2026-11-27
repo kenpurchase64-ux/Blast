@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import React from 'react';
 
 // Root layout for BOTH platforms. The platform-specific behavior lives in
