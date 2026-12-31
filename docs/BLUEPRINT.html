@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TideTrail — Project Blueprint</title>
+<style>
+  :root{
+    --navy:#14306B; --cream:#EAE6DA; --paper:#FAF8F3;
+    --green:#1F7A4D; --amber:#B4761A; --blue:#2563A8; --gray:#7A7A72;
+    --line:#D9D2C2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--paper);color:#1E2430;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+  header{background:var(--navy);color:var(--cream);border-radius:16px;padding:28px 32px;margin-bottom:28px}
+  header h1{margin:0 0 6px;font-size:30px;letter-spacing:.5px}
+  header p{margin:0;opacity:.85}
+  .pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;vertical-align:middle}
+  .done{background:var(--green)} .prog{background:var(--amber)} .wait{background:var(--blue)} .todo{background:var(--gray)}
+  h2{font-size:21px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:8px;margin:36px 0 16px}
+  .count{font-size:13px;color:var(--gray);font-weight:600;float:right;margin-top:6px}
+  .map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .node{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px}
+  .node h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+  .node ul{margin:0;padding-left:18px;font-size:13px;color:#3C4456}
+  .node li{margin:3px 0}
+  .arrowrow{grid-column:1/-1;text-align:center;color:var(--navy);font-size:20px;margin:-4px 0;opacity:.55}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th{background:var(--navy);color:var(--cream);text-align:left;padding:10px 14px;font-size:13px}
+  td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px 14px 58px;margin:10px 0;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .who{font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.5px;text-transform:uppercase}
+  footer{margin-top:44px;font-size:12px;color:var(--gray);text-align:center;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:820px){.map{grid-template-columns:1fr}.count{float:none;display:block}}
+  code{background:#F0EDE4;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>TIDE+TRAIL — Project Blueprint</h1>
+  <p>Marketplace for sharing marine &amp; outdoor gear &nbsp;•&nbsp; Updated Nov 2026 &nbsp;•&nbsp; Legend:
+    <span class="pill done">DONE</span> <span class="pill prog">IN&nbsp;PROGRESS</span>
+    <span class="pill wait">WAITING&nbsp;ON</span> <span class="pill todo">NOT&nbsp;STARTED</span>
+  </p>
+</header>
+
+<h2>0 · Objectives <span class="count">what TideTrail is for</span></h2>
+<div class="map">
+  <div class="node"><h3>1 · Rent &amp; plan — land &amp; water</h3><ul>
+    <li>Find, plan and book adventure &amp; sports gear — kayaks, boards, bikes, camping kit</li>
+    <li>Hourly → monthly pricing, delivery or pickup, calendar booking</li>
+    <li>Core marketplace <span class="pill done">DONE</span></li>
+  </ul></div>
+  <div class="node"><h3>2 · Manufacturer equipment timeshare</h3><ul>
+    <li>Manufacturers place NEW equipment into the rental pool</li>
+    <li>Earn a return from many customers over the equipment's life — not one sale</li>
+    <li>Portal + fleet/inventory backend <span class="pill prog">PARTIAL</span> — payouts &amp; ROI dashboards pending</li>
+  </ul></div>
+  <div class="node"><h3>3 · Business-in-a-box</h3><ul>
+    <li>Start full-time or part-time: equipment hire, skill instruction, guide services</li>
+    <li>Discovery, booking, pricing, scheduling handled by the platform</li>
+    <li>Listing + roles live <span class="pill prog">PARTIAL</span> — earnings/payout tooling pending (Stripe Connect)</li>
+  </ul></div>
+</div>
+
+<h2>1 · System map <span class="count">how the pieces connect</span></h2>
+<div class="map">
+  <div class="node"><h3>📱 Client apps</h3><ul>
+    <li><b>Android APK</b> <span class="pill done">DONE</span> — installed via link, updates over the air</li>
+    <li><b>iOS app</b> <span class="pill wait">WAITING</span> — Apple Developer approval pending; build config ready</li>
+    <li><b>Website</b> <span class="pill done">DONE</span> — full marketplace parity + installable PWA icon, live at tidetrail.expo.app</li>
+  </ul></div>
+  <div class="node"><h3>🖥️ Backend API (NestJS)</h3><ul>
+    <li>Gear, Bookings, Pricing, Storage modules <span class="pill done">DONE</span></li>
+    <li>Local: your PC · <b>Production: Railway</b> (Node 22, Docker build) <span class="pill done">DONE</span></li>
+    <li><b>Public hosting</b> LIVE — tidetrail-api-production.up.railway.app, health-verified, CORS locked to site origins <span class="pill done">DONE</span></li>
+  </ul></div>
+  <div class="node"><h3>🗄️ Supabase</h3><ul>
+    <li>Database, file storage, auth <span class="pill done">DONE</span></li>
+    <li>Gear + bookings verified end-to-end</li>
+  </ul></div>
+  <div class="arrowrow">▲ &nbsp; apps call the API &nbsp; ▲</div>
+  <div class="node"><h3>💳 Payments (Stripe)</h3><ul>
+    <li>SDK installed &amp; patched <span class="pill done">DONE</span></li>
+    <li>Strategy docs for USA/UK/AU <span class="pill done">DONE</span></li>
+    <li>Checkout implementation <span class="pill prog">IN&nbsp;PROGRESS</span> — Stripe webhook URL is live on Railway; awaiting UK company registration → Stripe UK account + keys</li>
+  </ul></div>
+  <div class="node"><h3>🎨 Brand</h3><ul>
+    <li>3 first-round images received <span class="pill done">DONE</span></li>
+    <li>Processing pipeline staged &amp; tested <span class="pill done">DONE</span></li>
+    <li>Icon / splash / favicon / hero wiring <span class="pill prog">IN&nbsp;PROGRESS</span> — waiting for image files in <code>frontend/brand/</code>; website PWA placeholder icon (TT monogram) live</li>
+  </ul></div>
+  <div class="node"><h3>🛠️ Dev loop</h3><ul>
+    <li><code>npx expo start --tunnel</code> → Expo Go / dev builds <span class="pill done">DONE</span></li>
+    <li>EAS CLI signed in, build profiles configured <span class="pill done">DONE</span></li>
+  </ul></div>
+</div>
+<h2>2 · What's built &amp; verified <span class="count">the app today</span></h2>
+<table>
+  <tr><th style="width:28%">Area</th><th>Details</th><th style="width:16%">Status</th></tr>
+  <tr><td><b>Explore / Marketplace</b></td><td>Listings grid, category chips filter, tap into gear details</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Gear detail &amp; booking flow</b></td><td>Card → details → <b>Dates</b> opens the calendar → services with people stepper → confirm</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>My Bookings</b></td><td>Bookings list tied to account, live from Supabase</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Accounts</b></td><td>Register + login (Supabase auth)</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Manufacturer portal</b></td><td>Portal screen + Add Gear with photos (storage service)</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Website</b></td><td>Full marketplace parity — browse, search/filters, gear detail, booking, auth, My Bookings — plus installable PWA icon, live in production</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Tap reliability</b></td><td>InteractionManager crash fixed in this build</td><td><span class="pill done">DONE</span></td></tr>
+  <tr><td><b>Payments checkout</b></td><td>Strategy complete; webhook endpoint live; awaiting UK entity → Stripe UK keys</td><td><span class="pill prog">IN&nbsp;PROGRESS</span></td></tr>
+  <tr><td><b>Reviews, notifications, messaging</b></td><td>Natural next-layer marketplace features</td><td><span class="pill todo">NOT STARTED</span></td></tr>
+</table>
+
+<h2>3 · Deployment status <span class="count">where it runs right now</span></h2>
+<table>
+  <tr><th style="width:22%">Channel</th><th>State</th><th style="width:16%">Status</th></tr>
+  <tr><td><b>Website</b></td><td>tidetrail.expo.app — full marketplace + PWA, published; redeploys in seconds with <code>eas deploy</code></td><td><span class="pill done">LIVE</span></td></tr>
+  <tr><td><b>Domains</b></td><td><b>tidetrailapp.app</b> (primary) + <b>tidetrailapp.com</b> (alias) — registered Nov 24 on Cloudflare DNS. Wiring pending: Expo custom-domain + Cloudflare <code>.com → .app</code> redirect + Email Routing for support@</td><td><span class="pill prog">OWNED</span></td></tr>
+  <tr><td><b>tidetrail.app watch</b></td><td>Expired Dec 3 (old owner's); in grace period → may drop ~mid-January. Free monitoring: ask Cline "check tidetrail.app" → if available, register instantly at Cloudflare (~$15/yr). No paid backorder by choice</td><td><span class="pill wait">WATCHING</span></td></tr>
+  <tr><td><b>Android</b></td><td>APK installable via link; UI updates delivered via <code>eas update --channel preview</code></td><td><span class="pill done">LIVE</span></td></tr>
+  <tr><td><b>iOS</b></td><td>Enrolled ($99, SA region fine); waiting Apple "Active" → then <code>eas device:create</code> + <code>eas build --profile preview --platform ios</code>; icon &amp; encryption config already in place</td><td><span class="pill wait">WAITING</span></td></tr>
+  <tr><td><b>App icon / splash</b></td><td>Brand pipeline staged; activates when brand files land → needs one Android rebuild + rides in the iOS build</td><td><span class="pill prog">PENDING</span></td></tr>
+  <tr><td><b>Backend hosting</b></td><td><b>Railway</b> — tidetrail-api-production.up.railway.app (NestJS, Docker, Node 22); env vars set, health-verified <code>ok / db up</code>, CORS locked to site origins; redeploys on variable change</td><td><span class="pill done">LIVE</span></td></tr>
+  <tr><td><b>Stores</b></td><td>Google Play &amp; App Store listings — after payments (backend hosting ✅ done)</td><td><span class="pill todo">TODO</span></td></tr>
+</table>
+
+<h2>4 · Roadmap <span class="count">in order, with owners</span></h2>
+<ol class="steps">
+  <li><span class="who">Me · instant once files land</span><br><b>Brand integration</b> — drop 3 images into <code>frontend/brand/</code> → icon, splash, favicon, website hero → redeploy website (live immediately); icon + splash ride the next builds</li>
+  <li><span class="who">Me + you · when Apple says Active</span><br><b>iOS app on your iPhone</b> — register device → cloud build → install link → trust profile. Every change after that arrives via <code>eas update</code></li>
+  <li><span class="who">You decide, I build</span><br><b>Payments</b> — UK company registration in progress → Stripe UK account → I wire checkout, deposits and payouts end-to-end (webhook URL already live on Railway)</li>
+  <li><span class="who">✅ DONE · Dec 30</span><br><b>Backend hosting</b> — Railway (tidetrail-api-production.up.railway.app); guide in <code>docs/DEPLOY_BACKEND.md</code>; installed apps and the website no longer depend on your PC</li>
+  <li><span class="who">Together</span><br><b>Tester round</b> — share the APK link + iOS TestFlight; collect feedback → iterate via updates</li>
+  <li><span class="who">Later</span><br><b>Store listings</b> — Play Console + App Store Connect, screenshots, review, launch</li>
+  <li><span class="who">Later · optional</span><br><b>Own trademark filing</b> — TideTrail in classes 9/35/39 (primary market) after launch; screen documented in <code>docs/TRADEMARK_SCREEN.md</code></li>
+</ol>
+
+<footer>TideTrail blueprint · ask Cline to "update the blueprint" after each milestone</footer>
+</div>
+</body>
+</html>

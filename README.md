@@ -1,6 +1,12 @@
 # Tide & Trail (TideTrail)
 
-A marketplace for renting adventure gear — with a **manufacturer portal**, **booking & pricing engine**, **campaigns/discounts**, **logistics marketplace**, and **Stripe payments**.
+TideTrail is a marketplace for adventure and sports gear — **land and water** — built around three objectives:
+
+1. **Rent & plan** — travellers and locals find, plan and book adventure gear (kayaks, paddleboards, bikes, camping kit), licensed boat excursions, guided trail hikes and specialist instruction — hourly to monthly, delivery included.
+2. **Equipment timeshare for manufacturers** — manufacturers place *new* equipment into the rental pool and earn a return from many customers over the equipment's life, instead of a single sale.
+3. **Business-in-a-box** — a platform to start full-time or part-time businesses in equipment hire, skill instruction and skilled guide services — discovery, booking, pricing, payments and scheduling handled for you.
+
+A **manufacturer portal**, **booking & pricing engine**, **campaigns/discounts**, **logistics marketplace**, and **Stripe payments** power it.
 
 | Layer    | Stack                                                                  |
 | -------- | ---------------------------------------------------------------------- |
@@ -192,6 +198,14 @@ node scripts/check-secrets.js   # exit 1 if any secret is hardcoded in source
   the signed-in user's id (guests book with a null `user_id`).
 - Booking payments use Stripe test flow (`confirmPayment` with the client
   secret returned by `POST /booking`); Connect-based split payouts are stubbed.
+- **Website mirrors the app's customer flow**: `/marketplace` (browse, search,
+  filters, sort, pagination), `/gear/[id]` (detail, calendar date-range,
+  logistics options, price estimate, booking incl. guest checkout), `/login`,
+  `/register` (role selection) and `/bookings` (my bookings + cancel). They
+  reuse the same services/hooks (`useMarketplaceData`, `bookingService`,
+  `AuthContext`) as the app. Card checkout is pending the Stripe launch on
+  both platforms. Live data on the deployed site needs the API at a public
+  `EXPO_PUBLIC_API_URL` (backend hosting is the pending decision).
 - The gear location search uses the `filter_gear_by_location` RPC — included
   in the initial schema migration.
 

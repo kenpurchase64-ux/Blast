@@ -44,3 +44,6 @@ _*.js
 _*.txt
 frontend/android/
 frontend/ios/
+
+# Cloudflare tunnel binary (downloaded on demand by the phone-dev launcher)
+/_cloudflared.exe

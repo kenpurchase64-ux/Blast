@@ -102,6 +102,8 @@ export const useMarketplaceData = () => {
     loading,
     error,
     filters,
+    page,
+    limit,
     setPage,
     handleFiltersChange,
     refresh: fetchMarketplaceGear,

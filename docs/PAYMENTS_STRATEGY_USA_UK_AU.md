@@ -47,7 +47,8 @@ needs* — payments stop being the blocker.
 ### UK
 1. **Entity**: Ltd via Companies House (~£50) + registered-office service
    (≈£50/yr) + Wise/Tide business account (non-resident directors are fine —
-   the bank account is the usual snag, Wise solves it).
+   the bank account is the usual snag, Wise solves it). Operational how-to:
+   see **`UK_ENTITY_SETUP.md`** (name availability verified 2026-12).
 2. **Stripe UK**: Connect + Stripe Tax; UK pricing is among the cheapest
    (1.4% + 20p on UK/EU cards).
 3. **Taxes**: VAT 20% — the treatment of marketplace rentals (agent vs

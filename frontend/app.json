@@ -18,6 +18,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.tidetrail.app",
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "Tide & Trail uses your location to find gear and deliveries near you.",
         "NSPhotoLibraryUsageDescription": "Tide & Trail needs photo library access so manufacturers can add photos of their gear.",
         "NSCameraUsageDescription": "Tide & Trail needs camera access so manufacturers can photograph their gear."

@@ -54,6 +54,8 @@ Among the Stripe countries, the **UK is the natural first pick** (cheapest
 entity to register + the founder has family there for local support), and
 **Australia is now viable** — the resident-director rule can be met by the
 founder's daughter who lives there (see PAYMENTS_STRATEGY_USA_UK_AU.md).
+The UK incorporation how-to, including ECCTA identity verification and the
+non-resident bank route, is in **`UK_ENTITY_SETUP.md`**.
 
 ## 3. Architecture: keep payments swappable
 

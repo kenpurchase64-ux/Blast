@@ -56,6 +56,8 @@ const Privacy = () => (
       • Supabase — account authentication, the app database and gear photo
       storage.{'\n'}
       • Stripe — payment processing.{'\n'}
+      • Railway — hosts our application backend (the API the app and website
+      talk to).{'\n'}
       • Expo / EAS Hosting — serves this website as static pages.{'\n'}
       These providers process data only to operate the service.
     </Section>
