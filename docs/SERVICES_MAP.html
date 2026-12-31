@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TideTrail — Services Map</title>
+<style>
+  :root{--green:#0B6E4F;--amber:#E6A100;--blue:#2B6CB0;--ink:#1A1A1A;--line:#E4E7EB}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
+  .page{max-width:1200px;margin:0 auto;padding:28px 20px 40px}
+  header h1{margin:0;font-size:26px}
+  header p{margin:6px 0 0;color:#555;font-size:14px}
+  .legend{margin:14px 0 0}
+  .pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;vertical-align:middle}
+  .live{background:var(--green)}.prog{background:var(--amber)}.plan{background:var(--blue)}.you{background:#6B4FBB}
+  .hub{display:flex;justify-content:center;margin:26px 0 6px}
+  .hubcard{background:var(--green);color:#fff;border-radius:16px;padding:16px 30px;text-align:center;box-shadow:0 6px 18px rgba(11,110,79,.25)}
+  .hubcard b{font-size:20px}
+  .hubcard span{display:block;font-size:13px;opacity:.92;margin-top:4px}
+  .spokes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+  .node{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#FCFDFC}
+  .node h3{margin:0 0 4px;font-size:16px}
+  .node ul{margin:6px 0 0;padding-left:16px}
+  .node li{font-size:13px;line-height:1.55;margin-bottom:6px}
+  .node li b{color:var(--ink)}
+  .what{font-size:12px;color:#667;margin:0 0 6px;font-style:italic}
+  .future{border-color:#BBD4E8;background:#F6FAFD}
+  .callout{margin-top:22px;border:2px dashed var(--green);border-radius:14px;padding:16px 18px;background:#F2F8F5}
+  .callout h3{margin:0 0 6px;font-size:16px}
+  .callout p{margin:0;font-size:13px;line-height:1.6;color:#333}
+  footer{margin-top:26px;font-size:12px;color:#889;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>TideTrail — Services Map</h1>
+  <div class="legend">
+    <span class="pill live">LIVE</span> <span class="pill prog">IN&nbsp;PROGRESS</span>
+    <span class="pill plan">PLANNED</span> <span class="pill you">YOUR&nbsp;ACTION</span>
+    <span style="font-size:12px;color:#667;margin-left:6px">Updated 30 Dec 2026</span>
+  </div>
+</header>
+
+<div class="hub"><div class="hubcard"><b>TideTrail</b><span>The marketplace: find, plan and book adventure gear, excursions,<br>guided hikes and instruction — on Android, iPhone and the web</span></div></div>
+
+<div class="spokes">
+  <div class="node">
+    <h3>📱 What users touch</h3>
+    <div class="what">Runs on customers' phones &amp; browsers</div>
+    <ul>
+      <li><b>Android APK</b> <span class="pill live">LIVE</span> — installed via link; updates over the air via EAS Update</li>
+      <li><b>iPhone web app</b> <span class="pill live">LIVE</span> — Add&nbsp;to&nbsp;Home&nbsp;Screen icon → tidetrail.expo.app, opens like an app</li>
+      <li><b>Website</b> <span class="pill live">LIVE</span> — tidetrail.expo.app: browse, book, accounts, My&nbsp;Bookings</li>
+      <li><b>tidetrailapp.app / .com</b> <span class="pill prog">IN&nbsp;PROGRESS</span> — owned domains; the site's final address + support email</li>
+      <li><b>iOS native app</b> <span class="pill plan">PLANNED</span> — TestFlight build once Apple approval lands</li>
+    </ul>
+  </div>
+  <div class="node">
+    <h3>🧠 Railway — the brain</h3>
+    <div class="what">tidetrail-api-production.up.railway.app · NestJS · Node 22 · Docker</div>
+    <ul>
+      <li>One public API that every client talks to <span class="pill live">LIVE</span></li>
+      <li>Accounts &amp; roles — renter, host, manufacturer, delivery partner</li>
+      <li>Gear listings, bookings, pricing engine, campaigns</li>
+      <li>Manufacturer portal + logistics endpoints</li>
+      <li><b>Stripe webhook endpoint ready</b> — activates when keys land <span class="pill plan">PLANNED</span></li>
+      <li>Change a variable in the dashboard → auto-redeploys</li>
+    </ul>
+  </div>
+  <div class="node">
+    <h3>🗄️ Supabase — the memory</h3>
+    <div class="what">Postgres database + Auth + file Storage</div>
+    <ul>
+      <li>Database: gear, bookings, campaigns, profiles <span class="pill live">LIVE</span></li>
+      <li>Auth: email accounts, hashed passwords, roles</li>
+      <li>Storage: gear &amp; listing photos</li>
+      <li>Row-level security policies protect every table</li>
+    </ul>
+  </div>
+  <div class="node">
+    <h3>🔧 Build &amp; ship pipeline</h3>
+    <div class="what">How code gets from idea → users</div>
+    <ul>
+      <li><b>GitHub</b> — code home; CI builds the API + typechecks the app on every push <span class="pill live">LIVE</span></li>
+      <li><b>Expo EAS</b> — Android/iOS cloud builds, over-the-air updates, website hosting <span class="pill live">LIVE</span></li>
+      <li><b>Cloudflare</b> — DNS for your domains, quick tunnels for phone testing, Email&nbsp;Routing pending <span class="pill prog">IN&nbsp;PROGRESS</span></li>
+      <li><b>npm run phone:dev</b> — one-command local phone-testing with QR <span class="pill live">LIVE</span></li>
+    </ul>
+  </div>
+  <div class="node future">
+    <h3>💳 Stripe — the money rail</h3>
+    <div class="what">Not yet active · everything else is ready for it</div>
+    <ul>
+      <li><b>Stripe UK account</b> <span class="pill you">YOU</span> — once Companies House issues the number</li>
+      <li>Checkout + card capture in app &amp; web <span class="pill plan">PLANNED</span></li>
+      <li>Webhooks → Railway (endpoint already live) <span class="pill plan">PLANNED</span></li>
+      <li>Later: Connect payouts to hosts &amp; manufacturers <span class="pill plan">PLANNED</span></li>
+    </ul>
+  </div>
+  <div class="node future">
+    <h3>🔮 Next service layer</h3>
+    <div class="what">After payments · natural marketplace features</div>
+    <ul>
+      <li>Reviews &amp; ratings <span class="pill plan">PLANNED</span></li>
+      <li>Push notifications (bookings, messages) <span class="pill plan">PLANNED</span></li>
+      <li>In-app messaging renter ↔ host <span class="pill plan">PLANNED</span></li>
+      <li>Support email live: support@tidetrailapp.app <span class="pill prog">IN&nbsp;PROGRESS</span></li>
+      <li>Store listings: Google Play + App&nbsp;Store <span class="pill plan">PLANNED</span></li>
+    </ul>
+  </div>
+</div>
+</div>
+</body>
+</html>
